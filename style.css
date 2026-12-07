@@ -134,6 +134,16 @@ button { font: inherit; color: inherit; }
 .cat:hover .cat-num, .cat:hover .cat-count, .cat:hover .cat-en { color: var(--c3); }
 .cat:hover .cat-arrow { color: var(--lime); transform: translate(3px, -3px); }
 
+/* 쇼츠 분류 버튼 */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 28px; }
+.filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .2s var(--ease); }
+.filters button em { font-style: normal; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); }
+.filters button:hover { border-color: var(--ink); transform: translateY(-1px); }
+.filters button:active { transform: translateY(1px); }
+.filters button.is-on { background: var(--ink); border-color: var(--ink); color: var(--c1); }
+.filters button.is-on em { color: var(--c3); }
+.item[hidden] { display: none; }
+
 /* grids */
 .grid { display: grid; gap: clamp(20px, 2.2vw, 28px) clamp(14px, 1.6vw, 20px); }
 .grid-shorts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }

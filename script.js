@@ -60,7 +60,7 @@
       const yt = youtubeId(it.youtube || it.src);
       if (it.src && !yt && !igId(it.src)) return `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play">▶</span>`;
       if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'" alt="" loading="lazy"><span class="play">▶</span>`;
-      return placeholder(`쇼츠 ${i + 1}`);
+      return placeholder(esc(it.title || `쇼츠 ${i + 1}`));
     },
     cardnews(it, i) {
       const s = it.slides || [];
@@ -81,10 +81,25 @@
   Object.keys(thumbs).forEach((key) => {
     const list = data[key] || [];
     $(`[data-list="${key}"]`).innerHTML = list
-      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}</div>${meta(it)}</a>`)
+      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}</div>${meta(it)}</a>`)
       .join("");
     $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad(list.length)));
   });
+
+  /* ---------- 쇼츠 분류 버튼 ---------- */
+  const groups = (data.shortsGroups || []).filter((g) => data.shorts.some((s) => s.group === g));
+  const filterBox = $("#shorts-filters");
+  if (groups.length) {
+    const btn = (g, label, n) => `<button type="button" role="tab" data-filter="${esc(g)}">${esc(label)}<em>${pad(n)}</em></button>`;
+    filterBox.innerHTML = btn("", "전체", data.shorts.length) + groups.map((g) => btn(g, g, data.shorts.filter((s) => s.group === g).length)).join("");
+    const apply = (g) => {
+      $$("button", filterBox).forEach((b) => { const on = b.dataset.filter === g; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
+      $$(".grid-shorts .item").forEach((it) => { it.hidden = !!g && it.dataset.group !== g; });
+      sessionStorage.setItem("shortsFilter", g);
+    };
+    $$("button", filterBox).forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
+    apply(groups.includes(sessionStorage.getItem("shortsFilter")) ? sessionStorage.getItem("shortsFilter") : "");
+  } else filterBox.remove();
 
   // 쇼츠 mp4: 마우스 올리면 미리보기 재생
   $$(".grid-shorts video").forEach((v) => {
@@ -128,11 +143,15 @@
     const c = CAT[key];
     const imgs = imagesOf(key, it);
     const filled = INFO.filter(([f]) => it[f]);
+    const labelOf = (f, label) => (f === "point" && key === "shorts" ? "연출 포인트" : label);
     const rows = (filled.length ? filled : INFO.filter(([f]) => INFO_HINT.includes(f))).map(([f, label]) =>
-      `<div><dt>${label}</dt><dd>${it[f] ? esc(it[f]) : '<span class="hint">data.js 에 적어 주세요</span>'}</dd></div>`).join("");
+      `<div><dt>${labelOf(f, label)}</dt><dd>${it[f] ? esc(it[f]) : '<span class="hint">data.js 에 적어 주세요</span>'}</dd></div>`).join("");
 
-    const prevI = (i - 1 + list.length) % list.length, nextI = (i + 1) % list.length;
-    const nav = list.length > 1 ? `
+    // 이전·다음 작업: 같은 분류(group) 안에서 이동
+    const peers = list.map((x, k) => k).filter((k) => !it.group || list[k].group === it.group);
+    const pos = peers.indexOf(i);
+    const prevI = peers[(pos - 1 + peers.length) % peers.length], nextI = peers[(pos + 1) % peers.length];
+    const nav = peers.length > 1 ? `
       <nav class="pj-pager" aria-label="다른 작업">
         <a href="#${key}/${prevI + 1}"><span>이전 작업</span>${esc(list[prevI].title)}</a>
         <a href="#${key}/${nextI + 1}"><span>다음 작업</span>${esc(list[nextI].title)}</a>
@@ -183,10 +202,10 @@
     }
 
     project.innerHTML = `
-      <a class="pj-back" href="#${key}">← ${c.ko} 목록</a>
+      <a class="pj-back" href="#${key}">← ${it.group ? esc(it.group) : c.ko} 목록</a>
       <div class="pj pj-${key}">
         <header class="pj-head">
-          <p class="pj-cat">${c.n} · ${c.en} — ${pad(i + 1)}</p>
+          <p class="pj-cat">${c.n} · ${c.en}${it.group ? ` — ${esc(it.group)}` : ` — ${pad(i + 1)}`}</p>
           <p class="pj-client">${esc(it.client)}</p>
           <h2 class="pj-title">${esc(it.title)}</h2>
           <p class="pj-desc">${esc(it.desc)}</p>

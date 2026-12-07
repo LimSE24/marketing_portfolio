@@ -22,11 +22,17 @@ window.PORTFOLIO = {
     ],
   },
 
+  // 쇼츠 분류: 여기 적은 순서대로 쇼츠 페이지에 버튼이 생깁니다
+  shortsGroups: ["숏드라마", "메타 광고", "릴스"],
+
   shorts: [
-    { title: "쇼츠 1", client: "브랜드명", desc: "기획·촬영·편집 / 조회수 00만", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
-    { title: "쇼츠 2", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
-    { title: "쇼츠 3", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
-    { title: "쇼츠 4", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 1", client: "리턴엑스", desc: "1편 · 남편이 수상하다", src: "assets/shorts/drama/ep1.mp4", poster: "assets/shorts/drama/ep1.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 2", client: "리턴엑스", desc: "2편 · 부부 크루 대결", src: "assets/shorts/drama/ep2.mp4", poster: "assets/shorts/drama/ep2.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 3", client: "리턴엑스", desc: "3편 · 사장님의 비밀", src: "assets/shorts/drama/ep3.mp4", poster: "assets/shorts/drama/ep3.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 4", client: "리턴엑스", desc: "4편 · 시어머니의 반격", src: "assets/shorts/drama/ep4.mp4", poster: "assets/shorts/drama/ep4.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 5", client: "리턴엑스", desc: "5편 · 의심하는 친구", src: "assets/shorts/drama/ep5.mp4", poster: "assets/shorts/drama/ep5.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
+    { group: "메타 광고", title: "메타 광고 1", client: "브랜드명", desc: "광고 소재", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
+    { group: "릴스", title: "릴스 1", client: "브랜드명", desc: "인스타 릴스", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
   ],
 
   cardnews: [
