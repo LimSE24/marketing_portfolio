@@ -25,7 +25,7 @@ window.PORTFOLIO = {
   },
 
   // 쇼츠 분류: 여기 적은 순서대로 쇼츠 페이지에 버튼이 생깁니다
-  shortsGroups: ["숏드라마", "메타 광고", "제휴업체"],
+  shortsGroups: ["숏드라마", "메타 광고", "릴스", "제휴업체"],
 
   shorts: [
     { group: "숏드라마", title: "숏드라마 1", client: "리턴엑스", desc: "1편 · 남편이 수상하다", src: "assets/shorts/drama/ep1.mp4", poster: "assets/shorts/drama/ep1.jpg", youtube: "",
@@ -55,6 +55,7 @@ window.PORTFOLIO = {
     { group: "숏드라마", title: "숏드라마 9", client: "리턴엑스", desc: "9편 · 수상한 단골", src: "assets/shorts/drama/ep9.mp4", poster: "assets/shorts/drama/ep9.jpg", youtube: "", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "숏드라마", title: "숏드라마 10", client: "리턴엑스", desc: "10편 · 의심스러운 효도", src: "assets/shorts/drama/ep10.mp4", poster: "assets/shorts/drama/ep10.jpg", youtube: "", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "메타 광고", title: "메타 광고 1", client: "브랜드명", desc: "광고 소재", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
+    { group: "릴스", title: "릴스 1", client: "리턴엑스", desc: "엑스크루 홍보 릴스", src: "assets/shorts/reels/reel1.mp4", poster: "assets/shorts/reels/reel1.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
     { group: "제휴업체", title: "제휴업체 1", client: "제휴업체명", desc: "제휴업체 홍보 릴스", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
   ],
 
