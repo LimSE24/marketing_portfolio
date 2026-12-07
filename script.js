@@ -69,7 +69,7 @@
   Object.keys(thumbs).forEach((key) => {
     const list = data[key] || [];
     $(`[data-list="${key}"]`).innerHTML = list
-      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"><div class="thumb">${thumbs[key](it, i)}</div>${meta(it)}</a>`)
+      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}</div>${meta(it)}</a>`)
       .join("");
     $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad(list.length)));
   });
@@ -106,7 +106,8 @@
   const project = $("#project");
   let stage = null; // 현재 상세 화면의 슬라이더 상태
 
-  const INFO = [["goal", "목표"], ["target", "타깃"], ["role", "맡은 역할"], ["result", "성과"]];
+  const INFO = [["type", "구분"], ["goal", "기획 의도"], ["target", "타깃"], ["role", "맡은 역할"], ["point", "디자인 포인트"], ["tools", "사용 툴"], ["period", "작업 기간"], ["result", "성과"]];
+  const INFO_HINT = ["goal", "target", "point", "tools"];
 
   function renderProject(key, i) {
     const list = data[key] || [];
@@ -115,7 +116,7 @@
     const c = CAT[key];
     const imgs = imagesOf(key, it);
     const filled = INFO.filter(([f]) => it[f]);
-    const rows = (filled.length ? filled : INFO).map(([f, label]) =>
+    const rows = (filled.length ? filled : INFO.filter(([f]) => INFO_HINT.includes(f))).map(([f, label]) =>
       `<div><dt>${label}</dt><dd>${it[f] ? esc(it[f]) : '<span class="hint">data.js 에 적어 주세요</span>'}</dd></div>`).join("");
 
     const prevI = (i - 1 + list.length) % list.length, nextI = (i + 1) % list.length;
@@ -145,17 +146,17 @@
         : `<figure class="slide"><img src="${esc(imgs[j])}" alt="${esc(it.title)} ${j + 1}" ${j > 1 ? 'loading="lazy"' : ""}></figure>`;
       const all = Array.from({ length: n }, (_, j) => j);
       media = `
-        <div class="slider ratio-${key}" data-n="${n}">
+        <div class="slider ratio-${key}" data-n="${n}"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>
           <div class="slider-track">${all.map(slide).join("")}</div>
           ${n > 1 ? `<button class="sl-btn prev" type="button" aria-label="이전 장">‹</button><button class="sl-btn next" type="button" aria-label="다음 장">›</button>` : ""}
           <span class="sl-count"><b>01</b> / ${pad(n)}</span>
         </div>
         ${n > 1 ? `
         <div class="pj-tools">
-          <div class="strip">${all.map((j) => `<button type="button" class="strip-btn" data-go="${j}" aria-label="${j + 1}번째 장">${demo ? `<span>${pad(j + 1)}</span>` : `<img src="${esc(imgs[j])}" alt="" loading="lazy">`}</button>`).join("")}</div>
+          <div class="strip"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${all.map((j) => `<button type="button" class="strip-btn" data-go="${j}" aria-label="${j + 1}번째 장">${demo ? `<span>${pad(j + 1)}</span>` : `<img src="${esc(imgs[j])}" alt="" loading="lazy">`}</button>`).join("")}</div>
           <button type="button" class="all-btn" aria-pressed="false">전체 보기</button>
         </div>
-        <div class="sheet ratio-${key}" hidden>${all.map((j) => `<button type="button" class="sheet-item" data-go="${j}">${demo ? placeholder("", "") : `<img src="${esc(imgs[j])}" alt="${esc(it.title)} ${j + 1}" loading="lazy">`}<span>${pad(j + 1)}</span></button>`).join("")}</div>` : ""}`;
+        <div class="sheet ratio-${key}" hidden${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${all.map((j) => `<button type="button" class="sheet-item" data-go="${j}">${demo ? placeholder("", "") : `<img src="${esc(imgs[j])}" alt="${esc(it.title)} ${j + 1}" loading="lazy">`}<span>${pad(j + 1)}</span></button>`).join("")}</div>` : ""}`;
     }
 
     project.innerHTML = `

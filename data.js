@@ -4,7 +4,10 @@
   - src 가 비어 있으면 "작업물 넣을 자리" 박스가 대신 보입니다.
   - 쇼츠는 mp4 파일(src) 또는 유튜브 쇼츠 주소(youtube) 중 하나를 쓰면 됩니다.
   - 카드뉴스는 slides 에 이미지 경로를 순서대로, 포스터·상세페이지는 src(한 장) 또는 images(여러 장)를 씁니다.
-  - goal(목표) / target(타깃) / role(맡은 역할) / result(성과) 는 상세 화면 왼쪽에 보입니다. 비워 두면 숨겨집니다.
+  - 상세 화면 왼쪽 정보 (채운 것만 보입니다):
+      type(구분) / goal(기획 의도) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
+      tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
+  - ratio: 카드 비율. 정사각형은 "1 / 1", 세로형은 "4 / 5"(기본값)
 */
 window.PORTFOLIO = {
   profile: {
@@ -27,7 +30,18 @@ window.PORTFOLIO = {
 
   cardnews: [
     // slides: 카드 이미지 경로들을 순서대로 넣으세요. 첫 장이 표지로 보입니다.
-    { title: "카드뉴스 제목 01", client: "브랜드명", desc: "기획·카피·디자인 / 10장", slides: [], goal: "", target: "", role: "", result: "" },
+    {
+      title: "엑스크루 크루원 모집",
+      client: "엑스크루 · 개인 프로젝트",
+      desc: "서비스 소개 카드뉴스 · 10장",
+      ratio: "1 / 1",
+      slides: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `assets/cardnews/xcrew/${String(n).padStart(2, "0")}.jpg`),
+      type: "개인 프로젝트 (포트폴리오)",
+      goal: "지역 상생형 부업 플랫폼 '엑스크루'를 처음 보는 사람이 10장 안에 서비스 소개 → 활동 방식 → 보상 → 참여 방법까지 이해하고 모집 페이지로 넘어가도록 구성",
+      target: "맛집·카페를 즐기고 SNS에 일상을 공유하는 사람, 일상 속에서 부업을 시작하고 싶은 사람",
+      point: "표지와 마지막 장은 실사 사진으로 시선을 끌고, 본문은 블루·라벤더 톤 정보 카드와 번호 구성으로 읽기 쉽게 정리",
+      role: "", tools: "", period: "",
+    },
     { title: "카드뉴스 제목 02", client: "브랜드명", desc: "카피·디자인 / 8장", slides: [], goal: "", target: "", role: "", result: "" },
     { title: "카드뉴스 제목 03", client: "브랜드명", desc: "기획·디자인 / 6장", slides: [], goal: "", target: "", role: "", result: "" },
   ],
