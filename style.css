@@ -137,11 +137,19 @@ button { font: inherit; color: inherit; }
 /* 쇼츠 분류 버튼 */
 .listbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin: -12px 0 28px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.sort { display: inline-flex; margin-left: auto; border: 1px solid var(--line); }
-.sort button { min-height: 44px; padding: 0 14px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: color .2s, background .2s; }
-.sort button + button { border-left: 1px solid var(--line); }
-.sort button:hover { color: var(--ink); }
-.sort button.is-on { color: var(--ink); background: var(--c2); }
+/* 정렬 드롭다운: 분류 탭(상자 모양)과 구분되게 밑줄 + 화살표 */
+.sort { position: relative; display: inline-flex; align-items: center; gap: 8px; margin-left: auto; min-height: 44px; cursor: pointer; }
+.sort-label { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.sort select {
+  appearance: none; -webkit-appearance: none; min-height: 40px; padding: 0 26px 0 2px;
+  border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent;
+  color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.sort svg { position: absolute; right: 4px; top: 50%; width: 12px; height: 12px; translate: 0 -50%; color: var(--ink); pointer-events: none; transition: transform .2s var(--ease); }
+.sort:hover select { color: var(--muted); border-color: var(--c4); }
+.sort:hover svg { transform: translateY(2px); }
+.sort select:focus-visible { outline: 2px solid var(--c4); outline-offset: 4px; }
 .filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .2s var(--ease); }
 .filters button em { font-style: normal; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); }
 .filters button:hover { border-color: var(--ink); transform: translateY(-1px); }
@@ -313,6 +321,10 @@ button { font: inherit; color: inherit; }
   .slider.ratio-cardnews, .slider.ratio-poster, .pj-video { margin-inline: auto; }
 }
 @media (max-width: 600px) {
+  .listbar { gap: 8px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 20px); margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: none; }
   .sl-btn { width: 40px; height: 40px; font-size: 22px; }
   .pj-tools { flex-direction: column; align-items: stretch; }
   .all-btn { width: 100%; }

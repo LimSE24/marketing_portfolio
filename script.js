@@ -119,17 +119,18 @@
     bar.className = "listbar";
     grid.before(bar);
     if (key === "shorts") bar.append($("#shorts-filters"));
-    bar.insertAdjacentHTML("beforeend", `<div class="sort" role="group" aria-label="정렬">
-      <button type="button" data-sort="new">최신순</button><button type="button" data-sort="old">오래된순</button></div>`);
+    bar.insertAdjacentHTML("beforeend", `<label class="sort"><span class="sort-label">정렬</span>
+      <select aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option></select>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>`);
     $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad((data[key] || []).length)));
   });
   function applySort(dir) {
     sortDir = dir;
     sessionStorage.setItem("sortDir", dir);
-    $$(".sort button").forEach((b) => { const on = b.dataset.sort === dir; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    $$(".sort select").forEach((s) => { s.value = dir; });
     Object.keys(thumbs).forEach(renderList);
   }
-  $$(".sort button").forEach((b) => b.addEventListener("click", () => applySort(b.dataset.sort)));
+  $$(".sort select").forEach((s) => s.addEventListener("change", () => applySort(s.value)));
   applySort(sortDir);
 
   /* ---------- 쇼츠 분류 버튼 ---------- */
