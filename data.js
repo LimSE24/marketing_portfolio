@@ -31,9 +31,9 @@ window.PORTFOLIO = {
   cardnews: [
     // slides: 카드 이미지 경로들을 순서대로 넣으세요. 첫 장이 표지로 보입니다.
     {
-      title: "엑스크루 크루원 모집",
+      title: "카드뉴스 1",
       client: "리턴엑스",
-      desc: "서비스 소개 카드뉴스 · 10장",
+      desc: "엑스크루 크루원 모집 · 서비스 소개 10장",
       ratio: "1 / 1",
       slides: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `assets/cardnews/xcrew/${String(n).padStart(2, "0")}.jpg`),
       type: "실무 (회사 업무)",
@@ -45,8 +45,8 @@ window.PORTFOLIO = {
       period: "약 4시간 (기획부터 완성까지)",
       result: "", // 인스타 인사이트 확인 후 입력 예정
     },
-    { title: "카드뉴스 제목 02", client: "브랜드명", desc: "카피·디자인 / 8장", slides: [], goal: "", target: "", role: "", result: "" },
-    { title: "카드뉴스 제목 03", client: "브랜드명", desc: "기획·디자인 / 6장", slides: [], goal: "", target: "", role: "", result: "" },
+    { title: "카드뉴스 2", client: "브랜드명", desc: "카피·디자인 / 8장", slides: [], goal: "", target: "", role: "", result: "" },
+    { title: "카드뉴스 3", client: "브랜드명", desc: "기획·디자인 / 6장", slides: [], goal: "", target: "", role: "", result: "" },
   ],
 
   detail: [

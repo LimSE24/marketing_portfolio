@@ -53,7 +53,7 @@
     cardnews(it, i) {
       const s = it.slides || [];
       if (s.length) return `<img src="${esc(s[0])}" alt="" loading="lazy"><span class="badge"><b>1</b> / ${s.length}</span>`;
-      return placeholder(`카드뉴스 ${pad(i + 1)}`);
+      return placeholder(`카드뉴스 ${i + 1}`);
     },
     detail(it, i) {
       const im = imagesOf("detail", it);
