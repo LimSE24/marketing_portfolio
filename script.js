@@ -80,8 +80,12 @@
   /* ---------- 목록 ---------- */
   Object.keys(thumbs).forEach((key) => {
     const list = data[key] || [];
-    $(`[data-list="${key}"]`).innerHTML = list
-      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}${it.best ? `<span class="best">★ ${esc(it.best)}</span>` : ""}</div>${meta(it)}</a>`)
+    // 최신 작업이 먼저: 분류(group) 순서는 유지하고, 같은 분류 안에서는 나중에 추가한 것부터
+    const gOrder = (g) => { const k = (data.shortsGroups || []).indexOf(g); return k < 0 ? 999 : k; };
+    const order = list.map((it, i) => i).sort((a, b) => (gOrder(list[a].group) - gOrder(list[b].group)) || (b - a));
+    $(`[data-list="${key}"]`).innerHTML = order
+      .map((i) => [list[i], i])
+      .map(([it, i]) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}${it.best ? `<span class="best">★ ${esc(it.best)}</span>` : ""}</div>${meta(it)}</a>`)
       .join("");
     $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad(list.length)));
   });
@@ -148,7 +152,7 @@
       `<div><dt>${labelOf(f, label)}</dt><dd>${it[f] ? esc(it[f]) : '<span class="hint">data.js 에 적어 주세요</span>'}</dd></div>`).join("");
 
     // 이전·다음 작업: 같은 분류(group) 안에서 이동
-    const peers = list.map((x, k) => k).filter((k) => !it.group || list[k].group === it.group);
+    const peers = list.map((x, k) => k).filter((k) => !it.group || list[k].group === it.group).reverse(); // 목록과 같은 최신순
     const pos = peers.indexOf(i);
     const prevI = peers[(pos - 1 + peers.length) % peers.length], nextI = peers[(pos + 1) % peers.length];
     const nav = peers.length > 1 ? `
