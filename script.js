@@ -8,12 +8,13 @@
   $("#name").textContent = p.name;
   $("#role").textContent = p.role;
   $("#intro").textContent = p.intro;
-  $("#logo").textContent = p.name;
+  $("#sb-mark").textContent = p.name[0];
+  $("#foot-name").textContent = p.name;
+  $("#year").textContent = new Date().getFullYear();
   document.title = `${p.name} — Portfolio`;
-  const links = [...(p.email ? [{ label: p.email, url: "mailto:" + p.email }] : []), ...(p.links || [])];
-  $("#contact").innerHTML = links.length
-    ? links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")
-    : `<span style="color:#888">연락처를 data.js 에 적어 주세요</span>`;
+  const email = $("#email"), phone = $("#phone");
+  email.textContent = p.email; email.href = "mailto:" + p.email;
+  phone.textContent = p.phone; phone.href = "tel:" + String(p.phone).replace(/[^0-9+]/g, "");
 
   /* ---------- helpers ---------- */
   const youtubeId = (url) => {
@@ -53,7 +54,7 @@
       .map((it, i) => `<article class="item" data-key="${key}" data-i="${i}"><div class="thumb">${thumbs[key](it, i)}</div>${meta(it)}</article>`)
       .join("");
     const c = $(`[data-count="${key}"]`);
-    if (c) c.textContent = String(list.length).padStart(2, "0");
+    if (c) c.textContent = list.length;
   });
 
   // 쇼츠 mp4: 마우스 올리면 미리보기 재생
@@ -62,6 +63,43 @@
     item.addEventListener("mouseenter", () => v.play().catch(() => {}));
     item.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
   });
+
+
+  /* ---------- 소개 페이지 카드 ---------- */
+  const CATS = [
+    ["shorts", "01", "쇼츠", "Shorts"],
+    ["cardnews", "02", "카드뉴스", "Card News"],
+    ["detail", "03", "상세페이지", "Detail Page"],
+    ["poster", "04", "포스터", "Poster"],
+  ];
+  $("#cat-grid").innerHTML = CATS.map(([k, n, ko, en]) => `
+    <a class="cat" href="#${k}">
+      <div class="cat-top"><span class="cat-num">${n}</span><span class="cat-arrow">→</span></div>
+      <div><h3>${ko}</h3><p>${en} · ${(data[k] || []).length}개 작업</p></div>
+    </a>`).join("");
+
+  /* ---------- 페이지 이동 (사이드바 목차) ---------- */
+  const app = $("#app");
+  const pages = [...document.querySelectorAll(".page")];
+  const navLinks = [...document.querySelectorAll(".sb-nav a")];
+  const TITLES = { home: "소개", shorts: "쇼츠", cardnews: "카드뉴스", detail: "상세페이지", poster: "포스터" };
+
+  function route() {
+    const id = (location.hash || "#home").slice(1);
+    const key = TITLES[id] ? id : "home";
+    pages.forEach((pg) => pg.classList.toggle("is-active", pg.dataset.page === key));
+    navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.page === key));
+    $("#mobile-title").textContent = TITLES[key];
+    app.classList.remove("is-open");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  $("#collapse").addEventListener("click", () => app.classList.add("is-collapsed"));
+  $("#expand").addEventListener("click", () => app.classList.remove("is-collapsed"));
+  $("#open").addEventListener("click", () => app.classList.add("is-open"));
+  $("#scrim").addEventListener("click", () => app.classList.remove("is-open"));
 
   /* ---------- viewer ---------- */
   const viewer = $("#viewer");
@@ -118,18 +156,11 @@
   next.addEventListener("click", () => step(1));
   viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") app.classList.remove("is-open");
     if (viewer.hidden) return;
     if (e.key === "Escape") close();
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });
 
-  /* ---------- 목차 현재 위치 표시 ---------- */
-  const navLinks = [...document.querySelectorAll(".toc a")];
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  document.querySelectorAll(".work").forEach((s) => io.observe(s));
 })();
