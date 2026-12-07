@@ -7,6 +7,7 @@
   - 상세 화면 왼쪽 정보 (채운 것만 보입니다):
       type(구분) / goal(기획 의도) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
       tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
+  - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로
   - ratio: 카드 비율. 정사각형은 "1 / 1", 세로형은 "4 / 5"(기본값)
 */
 window.PORTFOLIO = {
@@ -44,6 +45,7 @@ window.PORTFOLIO = {
       tools: "피그마, 망고보드 (템플릿 활용)",
       period: "약 4시간 (기획부터 완성까지)",
       result: "", // 인스타 인사이트 확인 후 입력 예정
+      video: "", // 영상(쇼츠·릴스) 버전 링크 또는 mp4 경로. 넣으면 "▶ 영상 버전" 탭이 생깁니다
     },
     { title: "카드뉴스 2", client: "브랜드명", desc: "카피·디자인 / 8장", slides: [], goal: "", target: "", role: "", result: "" },
     { title: "카드뉴스 3", client: "브랜드명", desc: "기획·디자인 / 6장", slides: [], goal: "", target: "", role: "", result: "" },

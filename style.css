@@ -257,6 +257,14 @@ button { font: inherit; color: inherit; }
 .sheet-item > span { position: absolute; left: 8px; bottom: 8px; font-family: var(--mono); font-size: 10.5px; background: var(--c5); color: var(--c1); padding: 2px 6px; }
 .sheet-item:hover { transform: translateY(-2px); box-shadow: 5px 5px 0 var(--c4); }
 
+/* 카드 / 영상 전환 탭 */
+.pj-tabs { display: inline-flex; border: 1px solid var(--ink); margin-bottom: 14px; }
+.pj-tabs button { min-height: 44px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.pj-tabs button + button { border-left: 1px solid var(--ink); }
+.pj-tabs button:hover { background: var(--c2); }
+.pj-tabs button.is-on { background: var(--ink); color: var(--c1); }
+.pj-pane[hidden] { display: none; }
+
 /* shorts video */
 .pj-video { position: relative; width: min(100%, calc(76vh * 9 / 16)); aspect-ratio: 9 / 16; background: var(--c2); }
 .pj-video video, .pj-video iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }

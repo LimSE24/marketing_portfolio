@@ -38,6 +38,18 @@
     if (key === "shorts") return [];
     return (it.images && it.images.length) ? it.images : (it.src ? [it.src] : []);
   };
+  const igId = (url) => {
+    const m = String(url || "").match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/);
+    return m ? m[1] : "";
+  };
+  // 영상 링크 하나로 플레이어 만들기: 유튜브 / 인스타 릴스 / mp4 파일
+  const playerFor = (url, title, poster) => {
+    const yt = youtubeId(url), ig = igId(url);
+    if (yt) return `<iframe src="https://www.youtube.com/embed/${yt}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    if (ig) return `<iframe src="https://www.instagram.com/reel/${ig}/embed" title="${esc(title)}" allowfullscreen scrolling="no"></iframe>`;
+    if (url) return `<video src="${esc(url)}" ${poster ? `poster="${esc(poster)}"` : ""} controls playsinline></video>`;
+    return "";
+  };
   const placeholder = (label, sub = "작업물 넣을 자리") =>
     `<div class="placeholder"><strong>${label}</strong>${sub}</div>`;
   const meta = (it) =>
@@ -45,8 +57,8 @@
 
   const thumbs = {
     shorts(it, i) {
-      const yt = youtubeId(it.youtube);
-      if (it.src) return `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play">▶</span>`;
+      const yt = youtubeId(it.youtube || it.src);
+      if (it.src && !yt && !igId(it.src)) return `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play">▶</span>`;
       if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'" alt="" loading="lazy"><span class="play">▶</span>`;
       return placeholder(`쇼츠 ${i + 1}`);
     },
@@ -129,10 +141,7 @@
     let media = "";
     if (key === "shorts") {
       const yt = youtubeId(it.youtube);
-      media = `<div class="pj-video">${
-        it.src ? `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} controls playsinline></video>`
-        : yt ? `<iframe src="https://www.youtube.com/embed/${yt}" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
-        : placeholder("쇼츠 영상", "mp4 파일 또는 유튜브 쇼츠 링크")}</div>`;
+      media = `<div class="pj-video">${playerFor(it.src || it.youtube, it.title, it.poster) || placeholder("쇼츠 영상", "mp4 파일 · 유튜브 쇼츠 · 인스타 릴스 링크")}</div>`;
     } else if (key === "detail") {
       media = `<div class="pj-long">${imgs.length
         ? imgs.map((s) => `<img src="${esc(s)}" alt="${esc(it.title)}">`).join("")
@@ -159,6 +168,17 @@
         <div class="sheet ratio-${key}" hidden${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${all.map((j) => `<button type="button" class="sheet-item" data-go="${j}">${demo ? placeholder("", "") : `<img src="${esc(imgs[j])}" alt="${esc(it.title)} ${j + 1}" loading="lazy">`}<span>${pad(j + 1)}</span></button>`).join("")}</div>` : ""}`;
     }
 
+    // 카드뉴스를 영상으로도 올렸다면: 카드 / 영상 전환 탭
+    if (key === "cardnews" && it.video) {
+      media = `
+        <div class="pj-tabs" role="tablist">
+          <button type="button" role="tab" class="is-on" aria-selected="true" data-tab="cards">카드 보기</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="video">▶ 영상 버전</button>
+        </div>
+        <div class="pj-pane" data-pane="cards">${media}</div>
+        <div class="pj-pane" data-pane="video" hidden><div class="pj-video">${playerFor(it.video, it.title, it.videoPoster)}</div></div>`;
+    }
+
     project.innerHTML = `
       <a class="pj-back" href="#${key}">← ${c.ko} 목록</a>
       <div class="pj pj-${key}">
@@ -175,6 +195,13 @@
         </div>
       </div>`;
     setupSlider(it, imgs);
+    $$(".pj-tabs button", project).forEach((b) => b.addEventListener("click", () => {
+      $$(".pj-tabs button", project).forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-selected", x === b); });
+      $$(".pj-pane", project).forEach((pn) => {
+        pn.hidden = pn.dataset.pane !== b.dataset.tab;
+        if (pn.hidden) $$("video", pn).forEach((v) => v.pause());
+      });
+    }));
     return true;
   }
 
