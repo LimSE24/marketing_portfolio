@@ -141,7 +141,7 @@ button { font: inherit; color: inherit; }
 .sort { position: relative; display: inline-flex; align-items: center; gap: 8px; margin-left: auto; min-height: 44px; cursor: pointer; }
 .sort-label { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .sort select {
-  appearance: none; -webkit-appearance: none; min-height: 40px; padding: 0 26px 0 10px; text-align: center; text-align-last: center;
+  appearance: none; -webkit-appearance: none; min-height: 40px; padding: 0 28px 0 8px; text-align: center; text-align-last: center;
   border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent;
   color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   transition: border-color .2s, color .2s;
