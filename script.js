@@ -78,17 +78,59 @@
   };
 
   /* ---------- 목록 ---------- */
-  Object.keys(thumbs).forEach((key) => {
+  // 정렬: "new" 최신순(기본) / "old" 오래된순. 분류(group) 순서는 유지하고 같은 분류 안에서 정렬
+  let sortDir = sessionStorage.getItem("sortDir") === "old" ? "old" : "new";
+  let shortsFilter = "";
+  const gOrder = (g) => { const k = (data.shortsGroups || []).indexOf(g); return k < 0 ? 999 : k; };
+
+  function renderList(key) {
     const list = data[key] || [];
-    // 최신 작업이 먼저: 분류(group) 순서는 유지하고, 같은 분류 안에서는 나중에 추가한 것부터
-    const gOrder = (g) => { const k = (data.shortsGroups || []).indexOf(g); return k < 0 ? 999 : k; };
-    const order = list.map((it, i) => i).sort((a, b) => (gOrder(list[a].group) - gOrder(list[b].group)) || (b - a));
-    $(`[data-list="${key}"]`).innerHTML = order
+    const order = list.map((it, i) => i)
+      .sort((a, b) => (gOrder(list[a].group) - gOrder(list[b].group)) || (sortDir === "new" ? b - a : a - b));
+    const grid = $(`[data-list="${key}"]`);
+    grid.innerHTML = order
       .map((i) => [list[i], i])
       .map(([it, i]) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}${it.best ? `<span class="best">★ ${esc(it.best)}</span>` : ""}</div>${meta(it)}</a>`)
       .join("");
-    $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad(list.length)));
+
+    // 쇼츠 mp4: 마우스 올리면 미리보기 재생
+    $$("video", grid).forEach((v) => {
+      const item = v.closest(".item");
+      item.addEventListener("mouseenter", () => v.play().catch(() => {}));
+      item.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
+    });
+    // 카드뉴스: 마우스 올리면 카드가 자동으로 넘어감
+    if (key === "cardnews") $$(".item", grid).forEach((item) => {
+      const slides = data.cardnews[+item.dataset.i].slides || [];
+      const img = $("img", item), num = $(".badge b", item);
+      if (!img || slides.length < 2) return;
+      let t = null, k = 0;
+      const set = (n) => { k = n; img.src = slides[k]; num.textContent = k + 1; };
+      item.addEventListener("mouseenter", () => { t = setInterval(() => set((k + 1) % slides.length), 1400); });
+      item.addEventListener("mouseleave", () => { clearInterval(t); set(0); });
+    });
+    if (key === "shorts") $$(".item", grid).forEach((it) => { it.hidden = !!shortsFilter && it.dataset.group !== shortsFilter; });
+  }
+
+  // 목록 위 막대: (쇼츠는 분류 버튼) + 정렬 버튼
+  Object.keys(thumbs).forEach((key) => {
+    const grid = $(`[data-list="${key}"]`);
+    const bar = document.createElement("div");
+    bar.className = "listbar";
+    grid.before(bar);
+    if (key === "shorts") bar.append($("#shorts-filters"));
+    bar.insertAdjacentHTML("beforeend", `<div class="sort" role="group" aria-label="정렬">
+      <button type="button" data-sort="new">최신순</button><button type="button" data-sort="old">오래된순</button></div>`);
+    $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad((data[key] || []).length)));
   });
+  function applySort(dir) {
+    sortDir = dir;
+    sessionStorage.setItem("sortDir", dir);
+    $$(".sort button").forEach((b) => { const on = b.dataset.sort === dir; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    Object.keys(thumbs).forEach(renderList);
+  }
+  $$(".sort button").forEach((b) => b.addEventListener("click", () => applySort(b.dataset.sort)));
+  applySort(sortDir);
 
   /* ---------- 쇼츠 분류 버튼 ---------- */
   const groups = (data.shortsGroups || []).filter((g) => data.shorts.some((s) => s.group === g));
@@ -97,31 +139,14 @@
     const btn = (g, label, n) => `<button type="button" role="tab" data-filter="${esc(g)}">${esc(label)}<em>${pad(n)}</em></button>`;
     filterBox.innerHTML = btn("", "전체", data.shorts.length) + groups.map((g) => btn(g, g, data.shorts.filter((s) => s.group === g).length)).join("");
     const apply = (g) => {
+      shortsFilter = g;
       $$("button", filterBox).forEach((b) => { const on = b.dataset.filter === g; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
       $$(".grid-shorts .item").forEach((it) => { it.hidden = !!g && it.dataset.group !== g; });
       sessionStorage.setItem("shortsFilter", g);
     };
     $$("button", filterBox).forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
     apply(groups.includes(sessionStorage.getItem("shortsFilter")) ? sessionStorage.getItem("shortsFilter") : "");
-  } else filterBox.remove();
-
-  // 쇼츠 mp4: 마우스 올리면 미리보기 재생
-  $$(".grid-shorts video").forEach((v) => {
-    const item = v.closest(".item");
-    item.addEventListener("mouseenter", () => v.play().catch(() => {}));
-    item.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
-  });
-
-  // 카드뉴스: 마우스 올리면 카드가 자동으로 넘어감
-  $$(".grid-cardnews .item").forEach((item) => {
-    const slides = data.cardnews[+item.dataset.i].slides || [];
-    const img = $("img", item), num = $(".badge b", item);
-    if (!img || slides.length < 2) return;
-    let t = null, k = 0;
-    const set = (n) => { k = n; img.src = slides[k]; num.textContent = k + 1; };
-    item.addEventListener("mouseenter", () => { t = setInterval(() => set((k + 1) % slides.length), 1400); });
-    item.addEventListener("mouseleave", () => { clearInterval(t); set(0); });
-  });
+  } else filterBox.hidden = true;
 
   /* ---------- 소개 페이지 목록 ---------- */
   $("#cat-grid").innerHTML = CATS.map(([k, n, ko, en]) => `
@@ -152,7 +177,8 @@
       `<div><dt>${labelOf(f, label)}</dt><dd>${it[f] ? esc(it[f]) : '<span class="hint">data.js 에 적어 주세요</span>'}</dd></div>`).join("");
 
     // 이전·다음 작업: 같은 분류(group) 안에서 이동
-    const peers = list.map((x, k) => k).filter((k) => !it.group || list[k].group === it.group).reverse(); // 목록과 같은 최신순
+    const peers = list.map((x, k) => k).filter((k) => !it.group || list[k].group === it.group);
+    if (sortDir === "new") peers.reverse(); // 목록과 같은 순서
     const pos = peers.indexOf(i);
     const prevI = peers[(pos - 1 + peers.length) % peers.length], nextI = peers[(pos + 1) % peers.length];
     const nav = peers.length > 1 ? `
