@@ -212,6 +212,12 @@
         </header>
         <div class="pj-stage">${media}</div>
         <div class="pj-body">
+          ${it.stats && it.stats.length ? `
+          <section class="pj-stats" aria-label="성과">
+            <p class="pj-stats-head"><span>성과</span>${it.statsDate ? `<em>${esc(it.statsDate)}</em>` : ""}</p>
+            <div class="pj-stats-grid">${it.stats.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>
+            ${it.statsNote ? `<p class="pj-stats-note">${esc(it.statsNote)}</p>` : ""}
+          </section>` : ""}
           <dl class="pj-facts">${rows}</dl>
           ${nav}
         </div>

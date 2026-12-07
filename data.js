@@ -8,6 +8,7 @@
       type(구분) / goal(기획 의도) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
       tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
   - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로
+  - stats: 성과 수치를 [["이름", "값"], ...] 로 적으면 숫자 카드로 보입니다. statsNote(한 줄 분석), statsDate(집계일)도 함께
   - ratio: 카드 비율. 정사각형은 "1 / 1", 세로형은 "4 / 5"(기본값)
 */
 window.PORTFOLIO = {
@@ -26,16 +27,19 @@ window.PORTFOLIO = {
   shortsGroups: ["숏드라마", "메타 광고", "제휴업체"],
 
   shorts: [
-    { group: "숏드라마", title: "숏드라마 1", client: "리턴엑스", desc: "1편 · 남편이 수상하다", src: "assets/shorts/drama/ep1.mp4", poster: "assets/shorts/drama/ep1.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 2", client: "리턴엑스", desc: "2편 · 부부 크루 대결", src: "assets/shorts/drama/ep2.mp4", poster: "assets/shorts/drama/ep2.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 3", client: "리턴엑스", desc: "3편 · 사장님의 비밀", src: "assets/shorts/drama/ep3.mp4", poster: "assets/shorts/drama/ep3.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 4", client: "리턴엑스", desc: "4편 · 시어머니의 반격", src: "assets/shorts/drama/ep4.mp4", poster: "assets/shorts/drama/ep4.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 5", client: "리턴엑스", desc: "5편 · 의심하는 친구", src: "assets/shorts/drama/ep5.mp4", poster: "assets/shorts/drama/ep5.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 6", client: "리턴엑스", desc: "6편 · 수상한 커피", src: "assets/shorts/drama/ep6.mp4", poster: "assets/shorts/drama/ep6.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 7", client: "리턴엑스", desc: "7편 · 수상한 제안", src: "assets/shorts/drama/ep7.mp4", poster: "assets/shorts/drama/ep7.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 8", client: "리턴엑스", desc: "8편 · 불편한 후기", src: "assets/shorts/drama/ep8.mp4", poster: "assets/shorts/drama/ep8.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 9", client: "리턴엑스", desc: "9편 · 수상한 단골", src: "assets/shorts/drama/ep9.mp4", poster: "assets/shorts/drama/ep9.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 10", client: "리턴엑스", desc: "10편 · 의심스러운 효도", src: "assets/shorts/drama/ep10.mp4", poster: "assets/shorts/drama/ep10.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "", tools: "", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 1", client: "리턴엑스", desc: "1편 · 남편이 수상하다", src: "assets/shorts/drama/ep1.mp4", poster: "assets/shorts/drama/ep1.jpg", youtube: "",
+      stats: [["조회수", "약 1,100"], ["시청 시간", "5.4시간"], ["계속 시청", "49.6%"], ["좋아요", "19"], ["구독자", "+3명"], ["신규 시청자", "97%"]],
+      statsNote: "신규 시청자 비중 97% — 기존 구독자 밖의 새로운 잠재 고객에게 브랜드를 노출",
+      statsDate: "2026.12.03 기준", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 2", client: "리턴엑스", desc: "2편 · 부부 크루 대결", src: "assets/shorts/drama/ep2.mp4", poster: "assets/shorts/drama/ep2.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 3", client: "리턴엑스", desc: "3편 · 사장님의 비밀", src: "assets/shorts/drama/ep3.mp4", poster: "assets/shorts/drama/ep3.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 4", client: "리턴엑스", desc: "4편 · 시어머니의 반격", src: "assets/shorts/drama/ep4.mp4", poster: "assets/shorts/drama/ep4.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 5", client: "리턴엑스", desc: "5편 · 의심하는 친구", src: "assets/shorts/drama/ep5.mp4", poster: "assets/shorts/drama/ep5.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 6", client: "리턴엑스", desc: "6편 · 수상한 커피", src: "assets/shorts/drama/ep6.mp4", poster: "assets/shorts/drama/ep6.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 7", client: "리턴엑스", desc: "7편 · 수상한 제안", src: "assets/shorts/drama/ep7.mp4", poster: "assets/shorts/drama/ep7.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 8", client: "리턴엑스", desc: "8편 · 불편한 후기", src: "assets/shorts/drama/ep8.mp4", poster: "assets/shorts/drama/ep8.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 9", client: "리턴엑스", desc: "9편 · 수상한 단골", src: "assets/shorts/drama/ep9.mp4", poster: "assets/shorts/drama/ep9.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 10", client: "리턴엑스", desc: "10편 · 의심스러운 효도", src: "assets/shorts/drama/ep10.mp4", poster: "assets/shorts/drama/ep10.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "메타 광고", title: "메타 광고 1", client: "브랜드명", desc: "광고 소재", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
     { group: "제휴업체", title: "제휴업체 1", client: "제휴업체명", desc: "제휴업체 홍보 릴스", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
   ],
