@@ -22,10 +22,10 @@ window.PORTFOLIO = {
   },
 
   shorts: [
-    { title: "쇼츠 제목 01", client: "브랜드명", desc: "기획·촬영·편집 / 조회수 00만", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
-    { title: "쇼츠 제목 02", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
-    { title: "쇼츠 제목 03", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
-    { title: "쇼츠 제목 04", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
+    { title: "쇼츠 1", client: "브랜드명", desc: "기획·촬영·편집 / 조회수 00만", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
+    { title: "쇼츠 2", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
+    { title: "쇼츠 3", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
+    { title: "쇼츠 4", client: "브랜드명", desc: "기획·편집", src: "", youtube: "", poster: "", goal: "", target: "", role: "", result: "" },
   ],
 
   cardnews: [
@@ -51,15 +51,15 @@ window.PORTFOLIO = {
 
   detail: [
     // 긴 세로 이미지 한 장(src). 클릭하면 전체를 스크롤해서 볼 수 있습니다.
-    { title: "상세페이지 01", client: "브랜드명", desc: "구성 기획·카피·디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "상세페이지 02", client: "브랜드명", desc: "카피·디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "상세페이지 03", client: "브랜드명", desc: "리뉴얼 디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "상세페이지 1", client: "브랜드명", desc: "구성 기획·카피·디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "상세페이지 2", client: "브랜드명", desc: "카피·디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "상세페이지 3", client: "브랜드명", desc: "리뉴얼 디자인", src: "", goal: "", target: "", role: "", result: "" },
   ],
 
   poster: [
-    { title: "포스터 01", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "포스터 02", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "포스터 03", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "포스터 04", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "포스터 1", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "포스터 2", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "포스터 3", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
+    { title: "포스터 4", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
   ],
 };

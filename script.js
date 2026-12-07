@@ -48,7 +48,7 @@
       const yt = youtubeId(it.youtube);
       if (it.src) return `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play">▶</span>`;
       if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'" alt="" loading="lazy"><span class="play">▶</span>`;
-      return placeholder(`쇼츠 ${pad(i + 1)}`);
+      return placeholder(`쇼츠 ${i + 1}`);
     },
     cardnews(it, i) {
       const s = it.slides || [];
@@ -57,11 +57,11 @@
     },
     detail(it, i) {
       const im = imagesOf("detail", it);
-      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">` : placeholder(`상세페이지 ${pad(i + 1)}`);
+      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">` : placeholder(`상세페이지 ${i + 1}`);
     },
     poster(it, i) {
       const im = imagesOf("poster", it);
-      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`포스터 ${pad(i + 1)}`);
+      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`포스터 ${i + 1}`);
     },
   };
 
