@@ -155,6 +155,7 @@ button { font: inherit; color: inherit; }
 .thumb { position: relative; overflow: hidden; background: var(--c2); transition: transform .25s var(--ease), box-shadow .25s; }
 .item:hover .thumb { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--c4); }
 .grid-shorts .thumb { aspect-ratio: 9 / 16; }
+.grid-shorts .thumb[style*="1 / 1"] > video, .grid-shorts .thumb[style*="1 / 1"] > img { object-fit: contain; background: var(--c2); }
 .grid-cardnews .thumb { aspect-ratio: var(--ratio, 4 / 5); }
 .grid-detail .thumb { aspect-ratio: 3 / 5; }
 .grid-poster .thumb { aspect-ratio: 1 / 1.414; }
@@ -287,7 +288,9 @@ button { font: inherit; color: inherit; }
 .pj-pane[hidden] { display: none; }
 
 /* shorts video */
-.pj-video { position: relative; width: min(100%, calc(76vh * 9 / 16)); aspect-ratio: 9 / 16; background: var(--c2); }
+.pj-video { position: relative; width: min(100%, calc(76vh * 9 / 16)); aspect-ratio: var(--ratio, 9 / 16);
+}
+.pj-video[style*="1 / 1"] { width: min(100%, 76vh); background: var(--c2); }
 .pj-video video, .pj-video iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
 
 .pj-source { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 85%; background-repeat: no-repeat; transition: background-size .25s var(--ease); }

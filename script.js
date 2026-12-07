@@ -133,7 +133,7 @@
   const project = $("#project");
   let stage = null; // 현재 상세 화면의 슬라이더 상태
 
-  const INFO = [["type", "구분"], ["goal", "기획 의도"], ["target", "타깃"], ["role", "맡은 역할"], ["point", "디자인 포인트"], ["tools", "사용 툴"], ["period", "작업 기간"], ["result", "성과"]];
+  const INFO = [["type", "구분"], ["goal", "기획 의도"], ["request", "업체 요청"], ["target", "타깃"], ["role", "맡은 역할"], ["point", "디자인 포인트"], ["tools", "사용 툴"], ["period", "작업 기간"], ["result", "성과"]];
   const INFO_HINT = ["goal", "target", "point", "tools"];
 
   function renderProject(key, i) {
@@ -162,7 +162,7 @@
       const yt = youtubeId(it.youtube);
       // 영상 파일(src)이 있으면 파일로 재생하고, 링크(youtube)는 "원본 보기" 버튼으로
       const link = it.youtube || it.link || "";
-      media = `<div class="pj-video">${playerFor(it.src || link, it.title, it.poster) || placeholder("쇼츠 영상", "mp4 파일 · 유튜브 쇼츠 · 인스타 릴스 링크")}</div>
+      media = `<div class="pj-video"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${playerFor(it.src || link, it.title, it.poster) || placeholder("쇼츠 영상", "mp4 파일 · 유튜브 쇼츠 · 인스타 릴스 링크")}</div>
         ${it.src && link ? `<a class="pj-source" href="${esc(link)}" target="_blank" rel="noopener">원본 게시물 보기 ↗</a>` : ""}`;
     } else if (key === "detail") {
       media = `<div class="pj-long">${imgs.length

@@ -5,7 +5,7 @@
   - 쇼츠는 mp4 파일(src)을 권장합니다. 유튜브 주소(youtube)도 같이 적으면 "원본 게시물 보기" 버튼이 생깁니다.
   - 카드뉴스는 slides 에 이미지 경로를 순서대로, 포스터·상세페이지는 src(한 장) 또는 images(여러 장)를 씁니다.
   - 상세 화면 왼쪽 정보 (채운 것만 보입니다):
-      type(구분) / goal(기획 의도) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
+      type(구분) / goal(기획 의도) / request(업체 요청) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
       tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
   - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로
   - stats: 성과 수치를 [["이름", "값"], ...] 로 적으면 숫자 카드로 보입니다. statsNote(한 줄 분석), statsDate(집계일)도 함께
@@ -56,7 +56,8 @@ window.PORTFOLIO = {
     { group: "숏드라마", title: "숏드라마 10", client: "리턴엑스", desc: "10편 · 의심스러운 효도", src: "assets/shorts/drama/ep10.mp4", poster: "assets/shorts/drama/ep10.jpg", youtube: "", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "메타 광고", title: "메타 광고 1", client: "리턴엑스", desc: "엑스크루 메타 광고 소재 · 영수증 리워드", src: "assets/shorts/meta/meta1.mp4", poster: "assets/shorts/meta/meta1.jpg", youtube: "", goal: "", target: "", role: "", result: "" },
     { group: "릴스", title: "릴스 1", client: "리턴엑스", desc: "엑스크루 홍보 릴스", src: "assets/shorts/reels/reel1.mp4", poster: "assets/shorts/reels/reel1.jpg", youtube: "", goal: "", target: "", role: "", tools: "", period: "", result: "" },
-    { group: "제휴업체", title: "제휴업체 1", client: "제휴업체명", desc: "제휴업체 홍보 릴스", src: "", poster: "", youtube: "", goal: "", target: "", role: "", result: "" },
+    { group: "제휴업체", title: "제휴업체 1", desc: "공유오피스 지점 소개 영상", src: "assets/shorts/partner/partner1.mp4", poster: "assets/shorts/partner/partner1.jpg", client: "카페24 창업센터 부산", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "" },
+    { group: "제휴업체", title: "제휴업체 2", desc: "공유오피스 장점 소개 영상", ratio: "1 / 1", src: "assets/shorts/partner/partner2.mp4", poster: "assets/shorts/partner/partner2.jpg", client: "카페24 창업센터 부산", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "" },
   ],
 
   cardnews: [
