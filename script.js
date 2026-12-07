@@ -141,7 +141,10 @@
     let media = "";
     if (key === "shorts") {
       const yt = youtubeId(it.youtube);
-      media = `<div class="pj-video">${playerFor(it.src || it.youtube, it.title, it.poster) || placeholder("쇼츠 영상", "mp4 파일 · 유튜브 쇼츠 · 인스타 릴스 링크")}</div>`;
+      // 영상 파일(src)이 있으면 파일로 재생하고, 링크(youtube)는 "원본 보기" 버튼으로
+      const link = it.youtube || it.link || "";
+      media = `<div class="pj-video">${playerFor(it.src || link, it.title, it.poster) || placeholder("쇼츠 영상", "mp4 파일 · 유튜브 쇼츠 · 인스타 릴스 링크")}</div>
+        ${it.src && link ? `<a class="pj-source" href="${esc(link)}" target="_blank" rel="noopener">원본 게시물 보기 ↗</a>` : ""}`;
     } else if (key === "detail") {
       media = `<div class="pj-long">${imgs.length
         ? imgs.map((s) => `<img src="${esc(s)}" alt="${esc(it.title)}">`).join("")
