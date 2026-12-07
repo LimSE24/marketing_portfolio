@@ -81,7 +81,7 @@
   Object.keys(thumbs).forEach((key) => {
     const list = data[key] || [];
     $(`[data-list="${key}"]`).innerHTML = list
-      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}</div>${meta(it)}</a>`)
+      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}${it.best ? `<span class="best">★ ${esc(it.best)}</span>` : ""}</div>${meta(it)}</a>`)
       .join("");
     $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad(list.length)));
   });
@@ -207,7 +207,7 @@
         <header class="pj-head">
           <p class="pj-cat">${c.n} · ${c.en}${it.group ? ` — ${esc(it.group)}` : ` — ${pad(i + 1)}`}</p>
           <p class="pj-client">${esc(it.client)}</p>
-          <h2 class="pj-title">${esc(it.title)}</h2>
+          <h2 class="pj-title">${esc(it.title)}${it.best ? ` <span class="best best-inline">★ ${esc(it.best)}</span>` : ""}</h2>
           <p class="pj-desc">${esc(it.desc)}</p>
         </header>
         <div class="pj-stage">${media}</div>

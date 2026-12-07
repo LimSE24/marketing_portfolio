@@ -9,6 +9,7 @@
       tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
   - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로
   - stats: 성과 수치를 [["이름", "값"], ...] 로 적으면 숫자 카드로 보입니다. statsNote(한 줄 분석), statsDate(집계일)도 함께
+  - best: 목록 썸네일에 강조 라벨을 붙입니다. 예) best: "최고 성과"
   - ratio: 카드 비율. 정사각형은 "1 / 1", 세로형은 "4 / 5"(기본값)
 */
 window.PORTFOLIO = {
@@ -39,8 +40,15 @@ window.PORTFOLIO = {
       stats: [["조회수", "약 1,300"], ["시청 시간", "6.0시간"], ["계속 시청", "51.0%"], ["좋아요", "13"], ["구독자", "+2명"], ["신규 시청자", "95%"]],
       statsNote: "2편보다 조회수는 낮지만 총 시청 시간은 더 높았고, 신규 시청자 비중 95% 기록",
       statsDate: "2026.12.07 기준", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 4", client: "리턴엑스", desc: "4편 · 시어머니의 반격", src: "assets/shorts/drama/ep4.mp4", poster: "assets/shorts/drama/ep4.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
-    { group: "숏드라마", title: "숏드라마 5", client: "리턴엑스", desc: "5편 · 의심하는 친구", src: "assets/shorts/drama/ep5.mp4", poster: "assets/shorts/drama/ep5.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 4", client: "리턴엑스", desc: "4편 · 시어머니의 반격", src: "assets/shorts/drama/ep4.mp4", poster: "assets/shorts/drama/ep4.jpg", youtube: "",
+      best: "최고 성과",
+      stats: [["조회수", "약 2,700"], ["시청 시간", "12.8시간"], ["계속 시청", "60.4%"], ["좋아요", "27"], ["구독자", "+8명"], ["신규 시청자", "89%"]],
+      statsNote: "1~5편 중 조회수 · 시청 시간 · 계속 시청 비율 · 좋아요 · 구독자 증가 모두 최고 성과",
+      statsDate: "2026.12.07 기준", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+    { group: "숏드라마", title: "숏드라마 5", client: "리턴엑스", desc: "5편 · 의심하는 친구", src: "assets/shorts/drama/ep5.mp4", poster: "assets/shorts/drama/ep5.jpg", youtube: "",
+      stats: [["조회수", "424"], ["시청 시간", "1.0시간"], ["계속 시청", "34.8%"], ["좋아요", "3"], ["구독자", "+3명"], ["신규 시청자", "70%"]],
+      statsNote: "조회수는 상대적으로 낮았지만 구독자 +3명 기록. 초반 후킹과 스토리 전개 개선 포인트를 찾아 다음 편 기획에 반영",
+      statsDate: "2026.12.07 기준", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "숏드라마", title: "숏드라마 6", client: "리턴엑스", desc: "6편 · 수상한 커피", src: "assets/shorts/drama/ep6.mp4", poster: "assets/shorts/drama/ep6.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "숏드라마", title: "숏드라마 7", client: "리턴엑스", desc: "7편 · 수상한 제안", src: "assets/shorts/drama/ep7.mp4", poster: "assets/shorts/drama/ep7.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
     { group: "숏드라마", title: "숏드라마 8", client: "리턴엑스", desc: "8편 · 불편한 후기", src: "assets/shorts/drama/ep8.mp4", poster: "assets/shorts/drama/ep8.jpg", youtube: "", goal: "리턴엑스의 부업 서비스 '엑스크루'를 알리기 위한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },

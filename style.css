@@ -163,6 +163,8 @@ button { font: inherit; color: inherit; }
 .item:hover .thumb > img, .item:hover .thumb > video { transform: scale(1.03); }
 
 .badge { position: absolute; top: 10px; right: 10px; padding: 3px 8px; background: var(--c5); color: var(--c1); font-family: var(--mono); font-size: 11px; }
+.best { position: absolute; top: 10px; left: 10px; padding: 4px 9px; background: var(--c1); color: var(--c5); font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 3px 3px 0 var(--c4); }
+.best-inline { position: static; display: inline-block; vertical-align: middle; margin-left: 6px; font-size: 12px; transform: translateY(-3px); }
 .play { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; background: var(--c1); color: var(--c5); display: grid; place-items: center; font-size: 14px; padding-left: 2px; transition: transform .2s; }
 .item:hover .play { transform: scale(1.08); }
 
