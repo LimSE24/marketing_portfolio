@@ -1,7 +1,17 @@
 (function () {
   const data = window.PORTFOLIO;
   const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+
+  const CATS = [
+    ["shorts", "01", "쇼츠", "Shorts"],
+    ["cardnews", "02", "카드뉴스", "Card News"],
+    ["detail", "03", "상세페이지", "Detail Page"],
+    ["poster", "04", "포스터", "Poster"],
+  ];
+  const CAT = Object.fromEntries(CATS.map(([k, n, ko, en]) => [k, { n, ko, en }]));
 
   /* ---------- profile ---------- */
   const p = data.profile;
@@ -19,11 +29,17 @@
 
   /* ---------- helpers ---------- */
   const youtubeId = (url) => {
-    const m = String(url).match(/(?:shorts\/|youtu\.be\/|v=|embed\/)([\w-]{11})/);
+    const m = String(url || "").match(/(?:shorts\/|youtu\.be\/|v=|embed\/)([\w-]{11})/);
     return m ? m[1] : "";
   };
-  const placeholder = (label, i) =>
-    `<div class="placeholder"><strong>${label} ${String(i + 1).padStart(2, "0")}</strong>작업물 넣을 자리</div>`;
+  // 이미지 목록: 카드뉴스는 slides, 나머지는 images(여러 장) 또는 src(한 장)
+  const imagesOf = (key, it) => {
+    if (key === "cardnews") return it.slides || [];
+    if (key === "shorts") return [];
+    return (it.images && it.images.length) ? it.images : (it.src ? [it.src] : []);
+  };
+  const placeholder = (label, sub = "작업물 넣을 자리") =>
+    `<div class="placeholder"><strong>${label}</strong>${sub}</div>`;
   const meta = (it) =>
     `<div class="meta"><span class="client">${esc(it.client)}</span><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p></div>`;
 
@@ -32,65 +48,201 @@
       const yt = youtubeId(it.youtube);
       if (it.src) return `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play">▶</span>`;
       if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'" alt="" loading="lazy"><span class="play">▶</span>`;
-      return placeholder("쇼츠", i);
+      return placeholder(`쇼츠 ${pad(i + 1)}`);
     },
     cardnews(it, i) {
       const s = it.slides || [];
-      if (s.length) return `<img src="${esc(s[0])}" alt="" loading="lazy"><span class="badge">1 / ${s.length}</span>`;
-      return placeholder("카드뉴스", i);
+      if (s.length) return `<img src="${esc(s[0])}" alt="" loading="lazy"><span class="badge"><b>1</b> / ${s.length}</span>`;
+      return placeholder(`카드뉴스 ${pad(i + 1)}`);
     },
     detail(it, i) {
-      return it.src ? `<img src="${esc(it.src)}" alt="" loading="lazy">` : placeholder("상세페이지", i);
+      const im = imagesOf("detail", it);
+      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">` : placeholder(`상세페이지 ${pad(i + 1)}`);
     },
     poster(it, i) {
-      return it.src ? `<img src="${esc(it.src)}" alt="" loading="lazy">` : placeholder("포스터", i);
+      const im = imagesOf("poster", it);
+      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`포스터 ${pad(i + 1)}`);
     },
   };
 
-  /* ---------- render lists ---------- */
+  /* ---------- 목록 ---------- */
   Object.keys(thumbs).forEach((key) => {
     const list = data[key] || [];
-    const box = $(`[data-list="${key}"]`);
-    box.innerHTML = list
-      .map((it, i) => `<article class="item" data-key="${key}" data-i="${i}"><div class="thumb">${thumbs[key](it, i)}</div>${meta(it)}</article>`)
+    $(`[data-list="${key}"]`).innerHTML = list
+      .map((it, i) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"><div class="thumb">${thumbs[key](it, i)}</div>${meta(it)}</a>`)
       .join("");
-    document.querySelectorAll(`[data-count="${key}"]`).forEach((c) => (c.textContent = String(list.length).padStart(2, "0")));
+    $$(`[data-count="${key}"]`).forEach((c) => (c.textContent = pad(list.length)));
   });
 
   // 쇼츠 mp4: 마우스 올리면 미리보기 재생
-  document.querySelectorAll(".grid-shorts video").forEach((v) => {
+  $$(".grid-shorts video").forEach((v) => {
     const item = v.closest(".item");
     item.addEventListener("mouseenter", () => v.play().catch(() => {}));
     item.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
   });
 
+  // 카드뉴스: 마우스 올리면 카드가 자동으로 넘어감
+  $$(".grid-cardnews .item").forEach((item) => {
+    const slides = data.cardnews[+item.dataset.i].slides || [];
+    const img = $("img", item), num = $(".badge b", item);
+    if (!img || slides.length < 2) return;
+    let t = null, k = 0;
+    const set = (n) => { k = n; img.src = slides[k]; num.textContent = k + 1; };
+    item.addEventListener("mouseenter", () => { t = setInterval(() => set((k + 1) % slides.length), 1400); });
+    item.addEventListener("mouseleave", () => { clearInterval(t); set(0); });
+  });
 
-  /* ---------- 소개 페이지 카드 ---------- */
-  const CATS = [
-    ["shorts", "01", "쇼츠", "Shorts"],
-    ["cardnews", "02", "카드뉴스", "Card News"],
-    ["detail", "03", "상세페이지", "Detail Page"],
-    ["poster", "04", "포스터", "Poster"],
-  ];
+  /* ---------- 소개 페이지 목록 ---------- */
   $("#cat-grid").innerHTML = CATS.map(([k, n, ko, en]) => `
     <a class="cat" href="#${k}">
       <span class="cat-num">${n}</span>
       <span class="cat-ko">${ko}</span>
       <span class="cat-en">${en}</span>
-      <span class="cat-count">${String((data[k] || []).length).padStart(2, "0")}</span>
+      <span class="cat-count">${pad((data[k] || []).length)}</span>
       <span class="cat-arrow" aria-hidden="true">↗</span>
     </a>`).join("");
 
+  /* ---------- 작업 상세 화면 ---------- */
+  const project = $("#project");
+  let stage = null; // 현재 상세 화면의 슬라이더 상태
+
+  const INFO = [["goal", "목표"], ["target", "타깃"], ["role", "맡은 역할"], ["result", "성과"]];
+
+  function renderProject(key, i) {
+    const list = data[key] || [];
+    const it = list[i];
+    if (!it) return false;
+    const c = CAT[key];
+    const imgs = imagesOf(key, it);
+    const filled = INFO.filter(([f]) => it[f]);
+    const rows = (filled.length ? filled : INFO).map(([f, label]) =>
+      `<div><dt>${label}</dt><dd>${it[f] ? esc(it[f]) : '<span class="hint">data.js 에 적어 주세요</span>'}</dd></div>`).join("");
+
+    const prevI = (i - 1 + list.length) % list.length, nextI = (i + 1) % list.length;
+    const nav = list.length > 1 ? `
+      <nav class="pj-pager" aria-label="다른 작업">
+        <a href="#${key}/${prevI + 1}"><span>이전 작업</span>${esc(list[prevI].title)}</a>
+        <a href="#${key}/${nextI + 1}"><span>다음 작업</span>${esc(list[nextI].title)}</a>
+      </nav>` : "";
+
+    let media = "";
+    if (key === "shorts") {
+      const yt = youtubeId(it.youtube);
+      media = `<div class="pj-video">${
+        it.src ? `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} controls playsinline></video>`
+        : yt ? `<iframe src="https://www.youtube.com/embed/${yt}" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+        : placeholder("쇼츠 영상", "mp4 파일 또는 유튜브 쇼츠 링크")}</div>`;
+    } else if (key === "detail") {
+      media = `<div class="pj-long">${imgs.length
+        ? imgs.map((s) => `<img src="${esc(s)}" alt="${esc(it.title)}">`).join("")
+        : `<div class="pj-long-ph">${placeholder("상세페이지 이미지", "긴 세로 이미지 · 이 안에서 스크롤")}</div>`}</div>`;
+    } else {
+      // 카드뉴스, 포스터: 슬라이더 (이미지가 없으면 예시 칸 5장)
+      const demo = !imgs.length;
+      const n = demo ? (key === "cardnews" ? 5 : 1) : imgs.length;
+      const slide = (j) => demo
+        ? `<figure class="slide">${placeholder(pad(j + 1), j === 0 ? "표지" : "")}</figure>`
+        : `<figure class="slide"><img src="${esc(imgs[j])}" alt="${esc(it.title)} ${j + 1}" ${j > 1 ? 'loading="lazy"' : ""}></figure>`;
+      const all = Array.from({ length: n }, (_, j) => j);
+      media = `
+        <div class="slider ratio-${key}" data-n="${n}">
+          <div class="slider-track">${all.map(slide).join("")}</div>
+          ${n > 1 ? `<button class="sl-btn prev" type="button" aria-label="이전 장">‹</button><button class="sl-btn next" type="button" aria-label="다음 장">›</button>` : ""}
+          <span class="sl-count"><b>01</b> / ${pad(n)}</span>
+        </div>
+        ${n > 1 ? `
+        <div class="pj-tools">
+          <div class="strip">${all.map((j) => `<button type="button" class="strip-btn" data-go="${j}" aria-label="${j + 1}번째 장">${demo ? `<span>${pad(j + 1)}</span>` : `<img src="${esc(imgs[j])}" alt="" loading="lazy">`}</button>`).join("")}</div>
+          <button type="button" class="all-btn" aria-pressed="false">전체 보기</button>
+        </div>
+        <div class="sheet ratio-${key}" hidden>${all.map((j) => `<button type="button" class="sheet-item" data-go="${j}">${demo ? placeholder("", "") : `<img src="${esc(imgs[j])}" alt="${esc(it.title)} ${j + 1}" loading="lazy">`}<span>${pad(j + 1)}</span></button>`).join("")}</div>` : ""}`;
+    }
+
+    project.innerHTML = `
+      <a class="pj-back" href="#${key}">← ${c.ko} 목록</a>
+      <div class="pj pj-${key}">
+        <header class="pj-head">
+          <p class="pj-cat">${c.n} · ${c.en} — ${pad(i + 1)}</p>
+          <p class="pj-client">${esc(it.client)}</p>
+          <h2 class="pj-title">${esc(it.title)}</h2>
+          <p class="pj-desc">${esc(it.desc)}</p>
+        </header>
+        <div class="pj-stage">${media}</div>
+        <div class="pj-body">
+          <dl class="pj-facts">${rows}</dl>
+          ${nav}
+        </div>
+      </div>`;
+    setupSlider(it, imgs);
+    return true;
+  }
+
+  function setupSlider(it, imgs) {
+    stage = null;
+    const slider = $(".slider", project);
+    if (!slider) return;
+    const n = +slider.dataset.n;
+    const track = $(".slider-track", slider);
+    const count = $(".sl-count b", slider);
+    const strip = $$(".strip-btn", project);
+    let i = 0;
+    const go = (k) => {
+      i = (k + n) % n;
+      track.style.transform = `translateX(${-i * 100}%)`;
+      count.textContent = pad(i + 1);
+      strip.forEach((b, j) => b.classList.toggle("is-on", j === i));
+      const on = strip[i];
+      if (on) on.parentElement.scrollTo({ left: on.offsetLeft - on.parentElement.clientWidth / 2 + on.clientWidth / 2, behavior: "smooth" });
+    };
+    stage = { step: (d) => go(i + d) };
+    go(0);
+
+    $(".sl-btn.prev", slider)?.addEventListener("click", () => go(i - 1));
+    $(".sl-btn.next", slider)?.addEventListener("click", () => go(i + 1));
+    $$("[data-go]", project).forEach((b) => b.addEventListener("click", () => {
+      go(+b.dataset.go);
+      if (b.classList.contains("sheet-item")) toggleSheet(false);
+    }));
+
+    // 손가락으로 넘기기
+    let x0 = null;
+    slider.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    // 이미지 클릭 → 크게 보기
+    if (imgs.length) $$(".slide img", slider).forEach((im, j) => im.addEventListener("click", () => openViewer(imgs, j, `${it.client} — ${it.title}`)));
+
+    // 전체 보기
+    const allBtn = $(".all-btn", project), sheet = $(".sheet", project);
+    function toggleSheet(on) {
+      if (!sheet) return;
+      sheet.hidden = !on;
+      slider.hidden = on;
+      $(".strip", project).hidden = on;
+      allBtn.setAttribute("aria-pressed", on);
+      allBtn.textContent = on ? "한 장씩 보기" : "전체 보기";
+    }
+    allBtn?.addEventListener("click", () => toggleSheet(sheet.hidden));
+  }
+
   /* ---------- 페이지 이동 (사이드바 목차) ---------- */
   const app = $("#app");
-  const pages = [...document.querySelectorAll(".page")];
-  const navLinks = [...document.querySelectorAll(".sb-nav a")];
+  const pages = $$(".page");
+  const navLinks = $$(".sb-nav a");
   const TITLES = { home: "소개", shorts: "쇼츠", cardnews: "카드뉴스", detail: "상세페이지", poster: "포스터" };
 
   function route() {
-    const id = (location.hash || "#home").slice(1);
-    const key = TITLES[id] ? id : "home";
-    pages.forEach((pg) => pg.classList.toggle("is-active", pg.dataset.page === key));
+    const [id, num] = (location.hash || "#home").slice(1).split("/");
+    let key = TITLES[id] ? id : "home";
+    let pageId = key;
+    if (num && CAT[key] && renderProject(key, +num - 1)) pageId = "project";
+    else { project.innerHTML = ""; stage = null; }
+    pages.forEach((pg) => pg.classList.toggle("is-active", pg.dataset.page === pageId));
     navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.page === key));
     $("#mobile-title").textContent = TITLES[key];
     app.classList.remove("is-open");
@@ -104,66 +256,45 @@
   $("#open").addEventListener("click", () => app.classList.add("is-open"));
   $("#scrim").addEventListener("click", () => app.classList.remove("is-open"));
 
-  /* ---------- viewer ---------- */
+  /* ---------- 크게 보기 ---------- */
   const viewer = $("#viewer");
-  const body = $("#viewer-body");
+  const vbody = $("#viewer-body");
   const caption = $("#viewer-caption");
-  const prev = $(".viewer-nav.prev");
-  const next = $(".viewer-nav.next");
-  let slides = [];
-  let idx = 0;
-  let cap = "";
+  const vprev = $(".viewer-nav.prev");
+  const vnext = $(".viewer-nav.next");
+  let vimgs = [], vi = 0, vcap = "";
 
-  function show() {
-    body.innerHTML = slides[idx];
-    body.scrollTop = 0;
-    prev.hidden = next.hidden = slides.length < 2;
-    caption.textContent = slides.length > 1 ? `${cap}  ·  ${idx + 1} / ${slides.length}` : cap;
+  function vshow() {
+    vbody.innerHTML = `<img src="${esc(vimgs[vi])}" alt="">`;
+    vprev.hidden = vnext.hidden = vimgs.length < 2;
+    caption.textContent = vimgs.length > 1 ? `${vcap}  ·  ${vi + 1} / ${vimgs.length}` : vcap;
   }
-
-  function open(key, i) {
-    const it = data[key][i];
-    cap = [it.client, it.title].filter(Boolean).join(" — ");
-    body.classList.toggle("is-scroll", key === "detail");
-    if (key === "shorts") {
-      const yt = youtubeId(it.youtube);
-      if (it.src) slides = [`<video src="${esc(it.src)}" controls autoplay playsinline></video>`];
-      else if (yt) slides = [`<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`];
-      else return;
-    } else if (key === "cardnews") {
-      if (!(it.slides || []).length) return;
-      slides = it.slides.map((s) => `<img src="${esc(s)}" alt="">`);
-    } else {
-      if (!it.src) return;
-      slides = [`<img src="${esc(it.src)}" alt="">`];
-    }
-    idx = 0;
-    show();
+  function openViewer(imgs, start, cap) {
+    vimgs = imgs; vi = start; vcap = cap;
+    vshow();
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
   }
-
-  function close() {
+  function closeViewer() {
     viewer.hidden = true;
-    body.innerHTML = "";
+    vbody.innerHTML = "";
     document.body.style.overflow = "";
   }
-  const step = (d) => { if (slides.length > 1) { idx = (idx + d + slides.length) % slides.length; show(); } };
+  const vstep = (d) => { if (vimgs.length > 1) { vi = (vi + d + vimgs.length) % vimgs.length; vshow(); } };
 
-  document.addEventListener("click", (e) => {
-    const item = e.target.closest(".item");
-    if (item) open(item.dataset.key, +item.dataset.i);
-  });
-  $(".viewer-close").addEventListener("click", close);
-  prev.addEventListener("click", () => step(-1));
-  next.addEventListener("click", () => step(1));
-  viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
+  $(".viewer-close").addEventListener("click", closeViewer);
+  vprev.addEventListener("click", () => vstep(-1));
+  vnext.addEventListener("click", () => vstep(1));
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) closeViewer(); });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") app.classList.remove("is-open");
-    if (viewer.hidden) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
+    if (!viewer.hidden) {
+      if (e.key === "Escape") closeViewer();
+      if (e.key === "ArrowLeft") vstep(-1);
+      if (e.key === "ArrowRight") vstep(1);
+      return;
+    }
+    if (stage && (e.key === "ArrowLeft" || e.key === "ArrowRight")) stage.step(e.key === "ArrowLeft" ? -1 : 1);
   });
-
 })();
