@@ -6,7 +6,7 @@
   <!-- 아직 비공개: 검색엔진에 노출되지 않도록 막아 둠. 공개할 때 이 줄을 지우면 됩니다. -->
   <meta name="robots" content="noindex, nofollow" />
   <title>Portfolio</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
     <!-- ===== 사이드바 ===== -->
     <aside class="sidebar" id="sidebar" aria-label="사이드바">
       <div class="sb-top">
-        <span class="sb-mark" id="sb-mark"></span>
+        <span class="sb-mark">Portfolio<sup id="year-top"></sup></span>
         <button class="icon-btn sb-collapse" id="collapse" type="button" aria-label="사이드바 접기">
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7.5 3.5v13"/></svg>
         </button>
@@ -32,23 +32,23 @@
       <nav class="sb-nav" aria-label="목차">
         <p class="sb-label">목차</p>
         <a href="#home" data-page="home">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 9 10 3.5 16.5 9v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg>
+          <i>—</i>
           <span>소개</span>
         </a>
         <a href="#shorts" data-page="shorts">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="m8.8 8 3 2-3 2Z" fill="currentColor"/></svg>
+          <i>01</i>
           <span>쇼츠</span><em data-count="shorts"></em>
         </a>
         <a href="#cardnews" data-page="cardnews">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="11" height="12" rx="2"/><path d="M6.5 2.5h9a2 2 0 0 1 2 2v9"/></svg>
+          <i>02</i>
           <span>카드뉴스</span><em data-count="cardnews"></em>
         </a>
         <a href="#detail" data-page="detail">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="2.5" width="11" height="15" rx="2"/><path d="M7.5 6.5h5M7.5 10h5M7.5 13.5h3"/></svg>
+          <i>03</i>
           <span>상세페이지</span><em data-count="detail"></em>
         </a>
         <a href="#poster" data-page="poster">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="2.5" width="13" height="15" rx="1.5"/><path d="m3.5 13 4-4 3 3 2-2 4 4"/><circle cx="12.5" cy="6.5" r="1.3"/></svg>
+          <i>04</i>
           <span>포스터</span><em data-count="poster"></em>
         </a>
       </nav>
@@ -73,28 +73,28 @@
       <main class="content" id="content">
         <!-- 소개 -->
         <section class="page" data-page="home">
-          <p class="eyebrow">Portfolio</p>
+          <p class="home-kicker"><span id="home-role"></span><span>Selected Works</span></p>
           <h2 class="home-title" id="intro"></h2>
           <div class="cat-grid" id="cat-grid"></div>
         </section>
 
         <section class="page" data-page="shorts">
-          <header class="page-head"><p class="eyebrow">01 · Shorts</p><h2>쇼츠</h2><p class="page-desc">숏폼 영상 기획·촬영·편집</p></header>
+          <header class="page-head"><span class="ph-num">01</span><h2><em>Shorts</em>쇼츠</h2><p class="page-desc">숏폼 영상 기획·촬영·편집<span class="ph-count" data-count="shorts"></span></p></header>
           <div class="grid grid-shorts" data-list="shorts"></div>
         </section>
 
         <section class="page" data-page="cardnews">
-          <header class="page-head"><p class="eyebrow">02 · Card News</p><h2>카드뉴스</h2><p class="page-desc">SNS 카드뉴스 기획·카피·디자인</p></header>
+          <header class="page-head"><span class="ph-num">02</span><h2><em>Card News</em>카드뉴스</h2><p class="page-desc">SNS 카드뉴스 기획·카피·디자인<span class="ph-count" data-count="cardnews"></span></p></header>
           <div class="grid grid-cardnews" data-list="cardnews"></div>
         </section>
 
         <section class="page" data-page="detail">
-          <header class="page-head"><p class="eyebrow">03 · Detail Page</p><h2>상세페이지</h2><p class="page-desc">상품 상세페이지 구성·카피·디자인</p></header>
+          <header class="page-head"><span class="ph-num">03</span><h2><em>Detail Page</em>상세페이지</h2><p class="page-desc">상품 상세페이지 구성·카피·디자인<span class="ph-count" data-count="detail"></span></p></header>
           <div class="grid grid-detail" data-list="detail"></div>
         </section>
 
         <section class="page" data-page="poster">
-          <header class="page-head"><p class="eyebrow">04 · Poster</p><h2>포스터</h2><p class="page-desc">행사·프로모션 포스터 디자인</p></header>
+          <header class="page-head"><span class="ph-num">04</span><h2><em>Poster</em>포스터</h2><p class="page-desc">행사·프로모션 포스터 디자인<span class="ph-count" data-count="poster"></span></p></header>
           <div class="grid grid-poster" data-list="poster"></div>
         </section>
       </main>

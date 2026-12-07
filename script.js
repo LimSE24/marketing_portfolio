@@ -8,7 +8,8 @@
   $("#name").textContent = p.name;
   $("#role").textContent = p.role;
   $("#intro").textContent = p.intro;
-  $("#sb-mark").textContent = p.name[0];
+  $("#year-top").textContent = "’" + String(new Date().getFullYear()).slice(2);
+  $("#home-role").textContent = p.role;
   $("#foot-name").textContent = p.name;
   $("#year").textContent = new Date().getFullYear();
   document.title = `${p.name} — Portfolio`;
@@ -53,8 +54,7 @@
     box.innerHTML = list
       .map((it, i) => `<article class="item" data-key="${key}" data-i="${i}"><div class="thumb">${thumbs[key](it, i)}</div>${meta(it)}</article>`)
       .join("");
-    const c = $(`[data-count="${key}"]`);
-    if (c) c.textContent = list.length;
+    document.querySelectorAll(`[data-count="${key}"]`).forEach((c) => (c.textContent = String(list.length).padStart(2, "0")));
   });
 
   // 쇼츠 mp4: 마우스 올리면 미리보기 재생
@@ -74,8 +74,11 @@
   ];
   $("#cat-grid").innerHTML = CATS.map(([k, n, ko, en]) => `
     <a class="cat" href="#${k}">
-      <div class="cat-top"><span class="cat-num">${n}</span><span class="cat-arrow">→</span></div>
-      <div><h3>${ko}</h3><p>${en} · ${(data[k] || []).length}개 작업</p></div>
+      <span class="cat-num">${n}</span>
+      <span class="cat-ko">${ko}</span>
+      <span class="cat-en">${en}</span>
+      <span class="cat-count">${String((data[k] || []).length).padStart(2, "0")}</span>
+      <span class="cat-arrow" aria-hidden="true">↗</span>
     </a>`).join("");
 
   /* ---------- 페이지 이동 (사이드바 목차) ---------- */
