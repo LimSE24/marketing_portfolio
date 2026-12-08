@@ -163,7 +163,7 @@
   const project = $("#project");
   let stage = null; // 현재 상세 화면의 슬라이더 상태
 
-  const INFO = [["type", "구분"], ["goal", "기획 의도"], ["request", "업체 요청"], ["target", "타깃"], ["role", "맡은 역할"], ["point", "디자인 포인트"], ["tools", "사용 툴"], ["period", "작업 기간"], ["result", "성과"]];
+  const INFO = [["type", "구분"], ["goal", "기획 의도"], ["request", "업체 요청"], ["target", "타깃"], ["role", "맡은 역할"], ["point", "디자인 포인트"], ["tools", "사용 툴"], ["period", "작업 기간"], ["result", "성과"], ["outcome", "진행 결과"]];
   const INFO_HINT = ["goal", "target", "point", "tools"];
 
   function renderProject(key, i) {
