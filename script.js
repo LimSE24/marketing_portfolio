@@ -5,12 +5,22 @@
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
 
-  const CATS = [
-    ["shorts", "01", "쇼츠", "Shorts"],
-    ["cardnews", "02", "카드뉴스", "Card News"],
-    ["detail", "03", "상세페이지", "Detail Page"],
-    ["poster", "04", "광고 소재", "Ad Creative"],
+  // 작업이 하나도 없는 분류는 숨기고, 보이는 분류끼리 01, 02 … 번호를 다시 붙임
+  const ALL_CATS = [
+    ["shorts", "쇼츠", "Shorts"],
+    ["cardnews", "카드뉴스", "Card News"],
+    ["detail", "상세페이지", "Detail Page"],
+    ["poster", "광고 소재", "Ad Creative"],
   ];
+  const CATS = ALL_CATS.filter(([k]) => (data[k] || []).length).map(([k, ko, en], i) => [k, pad(i + 1), ko, en]);
+  ALL_CATS.forEach(([k]) => {
+    const c = CATS.find(([ck]) => ck === k);
+    $$(`.sb-nav a[data-page="${k}"], .page[data-page="${k}"]`).forEach((el) => { if (!c) el.hidden = true; });
+    if (c) {
+      $$(`.sb-nav a[data-page="${k}"] i`).forEach((el) => (el.textContent = c[1]));
+      $$(`.page[data-page="${k}"] .ph-num`).forEach((el) => (el.textContent = c[1]));
+    }
+  });
   const CAT = Object.fromEntries(CATS.map(([k, n, ko, en]) => [k, { n, ko, en }]));
 
   /* ---------- profile ---------- */
@@ -325,7 +335,7 @@
 
   function route() {
     const [id, num] = (location.hash || "#home").slice(1).split("/");
-    let key = TITLES[id] ? id : "home";
+    let key = TITLES[id] && (id === "home" || CAT[id]) ? id : "home";
     let pageId = key;
     if (num && CAT[key] && renderProject(key, +num - 1)) pageId = "project";
     else { project.innerHTML = ""; stage = null; }

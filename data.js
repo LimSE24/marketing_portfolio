@@ -80,15 +80,12 @@ window.PORTFOLIO = {
       result: "", // 인스타 인사이트 확인 후 입력 예정
       video: "", // 영상(쇼츠·릴스) 버전 링크 또는 mp4 경로. 넣으면 "▶ 영상 버전" 탭이 생깁니다
     },
-    { title: "카드뉴스 2", client: "브랜드명", desc: "카피·디자인 / 8장", slides: [], goal: "", target: "", role: "", result: "" },
-    { title: "카드뉴스 3", client: "브랜드명", desc: "기획·디자인 / 6장", slides: [], goal: "", target: "", role: "", result: "" },
   ],
 
   detail: [
     // 긴 세로 이미지 한 장(src). 클릭하면 전체를 스크롤해서 볼 수 있습니다.
-    { title: "상세페이지 1", client: "브랜드명", desc: "구성 기획·카피·디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "상세페이지 2", client: "브랜드명", desc: "카피·디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "상세페이지 3", client: "브랜드명", desc: "리뉴얼 디자인", src: "", goal: "", target: "", role: "", result: "" },
+    // 작업이 하나도 없는 분류는 목차·소개 페이지에서 자동으로 숨겨집니다.
+    // 예) { title: "상세페이지 1", client: "브랜드명", desc: "…", src: "assets/detail/…jpg", goal: "", role: "" },
   ],
 
   poster: [
