@@ -75,6 +75,7 @@ window.PORTFOLIO = {
 
   cardnews: [
     // slides: 카드 이미지 경로들을 순서대로 넣으세요. 첫 장이 표지로 보입니다.
+    // 기본값(따로 말이 없으면): role "기획 · 카피 · 디자인 · 제작 전 과정", tools "미리캔버스"
     {
       title: "카드뉴스 1",
       client: "리턴엑스",
@@ -102,9 +103,9 @@ window.PORTFOLIO = {
       goal: "외식 약속이 많은 연말 시즌에 맞춰, 늘어나는 외식비를 엑스크루 활동 보상으로 아낄 수 있다는 메시지로 공감 → 해결 → 활동 소개 → 참여 방법 → 자주 묻는 질문 순서로 구성해 크루원 참여를 유도",
       target: "연말 외식 약속이 많은 사람, 맛집·카페를 즐기고 음식 사진·영상 촬영을 좋아하는 사람, 일상 속 부업에 관심 있는 사람",
       point: "눈송이·목도리·눈사람 등 겨울 요소와 하늘색 톤으로 연말 시즌 분위기를 통일하고, 일러스트와 체크리스트·단계 카드로 정보를 쉽게 정리",
-      role: "",
-      tools: "",
-      period: "",
+      role: "기획 · 카피 · 디자인 · 제작 전 과정",
+      tools: "미리캔버스",
+      period: "약 6시간 (기획부터 영상 버전 제작까지)",
       result: "",
       video: "assets/cardnews/xcrew-yearend/video.mp4", // 영상 버전 (40초, 정사각형)
       videoPoster: "assets/cardnews/xcrew-yearend/video.jpg",
