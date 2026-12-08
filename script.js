@@ -44,6 +44,7 @@
     return m ? m[1] : "";
   };
   // 이미지 목록: 카드뉴스는 slides, 나머지는 images(여러 장) 또는 src(한 장)
+  const labelOf_ = (it) => (it.best ? `★ ${it.best}` : it.personal ? "개인 작업" : "");
   const imagesOf = (key, it) => {
     if (key === "cardnews") return it.slides || [];
     if (key === "shorts") return [];
@@ -80,6 +81,7 @@
     },
     detail(it, i) {
       const im = imagesOf("detail", it);
+      if (it.thumb) return `<img src="${esc(it.thumb)}" alt="" loading="lazy">`;
       return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">` : placeholder(`상세페이지 ${i + 1}`);
     },
     poster(it, i) {
@@ -101,7 +103,7 @@
     const grid = $(`[data-list="${key}"]`);
     grid.innerHTML = order
       .map((i) => [list[i], i])
-      .map(([it, i]) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}${it.best ? `<span class="best">★ ${esc(it.best)}</span>` : ""}</div>${meta(it)}</a>`)
+      .map(([it, i]) => `<a class="item" href="#${key}/${i + 1}" data-key="${key}" data-i="${i}"${it.group ? ` data-group="${esc(it.group)}"` : ""}><div class="thumb"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>${thumbs[key](it, i)}${labelOf_(it) ? `<span class="best${it.best ? "" : " is-personal"}">${esc(labelOf_(it))}</span>` : ""}</div>${meta(it)}</a>`)
       .join("");
 
     // 쇼츠 mp4: 마우스 올리면 미리보기 재생
@@ -249,7 +251,7 @@
         <header class="pj-head">
           <p class="pj-cat">${c.n} · ${c.en}${it.group ? ` — ${esc(it.group)}` : ` — ${pad(i + 1)}`}</p>
           <p class="pj-client">${esc(it.client)}</p>
-          <h2 class="pj-title">${esc(it.title)}${it.best ? ` <span class="best best-inline">★ ${esc(it.best)}</span>` : ""}</h2>
+          <h2 class="pj-title">${esc(it.title)}${labelOf_(it) ? ` <span class="best best-inline${it.best ? "" : " is-personal"}">${esc(labelOf_(it))}</span>` : ""}</h2>
           <p class="pj-desc">${esc(it.desc)}</p>
         </header>
         <div class="pj-stage">${media}</div>

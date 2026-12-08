@@ -12,6 +12,7 @@
   - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로 (videoRatio: 영상 비율, 정사각형은 "1 / 1")
   - stats: 성과 수치를 [["이름", "값"], ...] 로 적으면 숫자 카드로 보입니다. statsNote(한 줄 분석), statsDate(집계일)도 함께
   - best: 목록 썸네일에 강조 라벨을 붙입니다. 예) best: "최고 성과"
+  - personal: true 이면 "개인 작업" 라벨이 붙습니다 (type 은 "개인 프로젝트")
   - ratio: 카드 비율. 정사각형은 "1 / 1", 세로형은 "4 / 5"(기본값)
 */
 window.PORTFOLIO = {
@@ -112,9 +113,24 @@ window.PORTFOLIO = {
   ],
 
   detail: [
-    // 긴 세로 이미지 한 장(src). 클릭하면 전체를 스크롤해서 볼 수 있습니다.
-    // 작업이 하나도 없는 분류는 목차·소개 페이지에서 자동으로 숨겨집니다.
-    // 예) { title: "상세페이지 1", client: "브랜드명", desc: "…", src: "assets/detail/…jpg", goal: "", role: "" },
+    // 긴 세로 이미지: src(한 장) 또는 images(잘린 이미지 여러 장, 위에서부터 순서대로 이어 붙여 보여줌)
+    // thumb: 목록용 작은 전체 이미지(마우스를 올리면 위→아래로 훑어봄)
+    // personal: true 이면 목록에 "개인 작업" 표시
+    {
+      title: "상세페이지 1",
+      client: "Thread",
+      desc: "향수 브랜드 'Thread' 상세페이지",
+      personal: true,
+      thumb: "assets/detail/thread/thumb.jpg",
+      images: [1, 2, 3, 4].map((n) => `assets/detail/thread/${String(n).padStart(2, "0")}.jpg`),
+      type: "개인 프로젝트",
+      goal: "",
+      target: "",
+      point: "로즈 핑크·브라운 톤과 세리프 영문 타이틀로 차분하고 감성적인 무드를 통일하고, 제품 소개 → 특징 → 향 노트 → 스펙 → 옵션 → 배송 안내 순서로 구성",
+      role: "",
+      tools: "",
+      period: "",
+    },
   ],
 
   poster: [
