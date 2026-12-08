@@ -9,7 +9,7 @@
     ["shorts", "01", "쇼츠", "Shorts"],
     ["cardnews", "02", "카드뉴스", "Card News"],
     ["detail", "03", "상세페이지", "Detail Page"],
-    ["poster", "04", "포스터", "Poster"],
+    ["poster", "04", "광고 소재", "Ad Creative"],
   ];
   const CAT = Object.fromEntries(CATS.map(([k, n, ko, en]) => [k, { n, ko, en }]));
 
@@ -73,7 +73,7 @@
     },
     poster(it, i) {
       const im = imagesOf("poster", it);
-      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`포스터 ${i + 1}`);
+      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`광고 소재 ${i + 1}`);
     },
   };
 
@@ -200,7 +200,7 @@
         ? imgs.map((s) => `<img src="${esc(s)}" alt="${esc(it.title)}">`).join("")
         : `<div class="pj-long-ph">${placeholder("상세페이지 이미지", "긴 세로 이미지 · 이 안에서 스크롤")}</div>`}</div>`;
     } else {
-      // 카드뉴스, 포스터: 슬라이더 (이미지가 없으면 예시 칸 5장)
+      // 카드뉴스, 광고 소재: 슬라이더 (이미지가 없으면 예시 칸 5장)
       const demo = !imgs.length;
       const n = demo ? (key === "cardnews" ? 5 : 1) : imgs.length;
       const slide = (j) => demo
@@ -211,7 +211,7 @@
         <div class="slider ratio-${key}" data-n="${n}"${it.ratio ? ` style="--ratio:${esc(it.ratio)}"` : ""}>
           <div class="slider-track">${all.map(slide).join("")}</div>
           ${n > 1 ? `<button class="sl-btn prev" type="button" aria-label="이전 장">‹</button><button class="sl-btn next" type="button" aria-label="다음 장">›</button>` : ""}
-          <span class="sl-count"><b>01</b> / ${pad(n)}</span>
+          ${n > 1 ? `<span class="sl-count"><b>01</b> / ${pad(n)}</span>` : ""}
         </div>
         ${n > 1 ? `
         <div class="pj-tools">
@@ -276,7 +276,7 @@
     const go = (k) => {
       i = (k + n) % n;
       track.style.transform = `translateX(${-i * 100}%)`;
-      count.textContent = pad(i + 1);
+      if (count) count.textContent = pad(i + 1);
       strip.forEach((b, j) => b.classList.toggle("is-on", j === i));
       const on = strip[i];
       if (on) on.parentElement.scrollTo({ left: on.offsetLeft - on.parentElement.clientWidth / 2 + on.clientWidth / 2, behavior: "smooth" });
@@ -321,7 +321,7 @@
   const app = $("#app");
   const pages = $$(".page");
   const navLinks = $$(".sb-nav a");
-  const TITLES = { home: "소개", shorts: "쇼츠", cardnews: "카드뉴스", detail: "상세페이지", poster: "포스터" };
+  const TITLES = { home: "소개", shorts: "쇼츠", cardnews: "카드뉴스", detail: "상세페이지", poster: "광고 소재" };
 
   function route() {
     const [id, num] = (location.hash || "#home").slice(1).split("/");

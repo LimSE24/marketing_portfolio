@@ -4,7 +4,7 @@
   - 목록에는 아래쪽에 적은(나중에 추가한) 작업이 먼저 보입니다. 새 작업은 각 분류의 맨 아래에 추가하세요.
   - src 가 비어 있으면 "작업물 넣을 자리" 박스가 대신 보입니다.
   - 쇼츠는 mp4 파일(src)을 권장합니다. 유튜브 주소(youtube)도 같이 적으면 "원본 게시물 보기" 버튼이 생깁니다.
-  - 카드뉴스는 slides 에 이미지 경로를 순서대로, 포스터·상세페이지는 src(한 장) 또는 images(여러 장)를 씁니다.
+  - 카드뉴스는 slides 에 이미지 경로를 순서대로, 광고 소재·상세페이지는 src(한 장) 또는 images(여러 장)를 씁니다.
   - 상세 화면 왼쪽 정보 (채운 것만 보입니다):
       type(구분) / goal(기획 의도) / request(업체 요청) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
       tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
@@ -91,9 +91,18 @@ window.PORTFOLIO = {
   ],
 
   poster: [
-    { title: "포스터 1", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "포스터 2", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "포스터 3", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
-    { title: "포스터 4", client: "행사명", desc: "디자인", src: "", goal: "", target: "", role: "", result: "" },
+    // 광고 소재 (주소는 #poster 그대로 사용)
+    {
+      title: "광고 소재 1", client: "리턴엑스", desc: "인스타그램 메타 광고 · 매장 서포터즈 상담 유도",
+      src: "assets/ads/ad1.jpg",
+      type: "실무 (회사 업무)",
+      goal: "", target: "", role: "", tools: "", period: "", result: "",
+    },
+    {
+      title: "광고 소재 2", client: "리턴엑스", desc: "인스타그램 메타 광고 · 사장님 셀프 체크",
+      src: "assets/ads/ad2.jpg",
+      type: "실무 (회사 업무)",
+      goal: "", target: "", role: "", tools: "", period: "", result: "",
+    },
   ],
 };

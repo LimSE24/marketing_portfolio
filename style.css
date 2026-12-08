@@ -172,7 +172,7 @@ button { font: inherit; color: inherit; }
 .grid-shorts .thumb[style*="1 / 1"] > video, .grid-shorts .thumb[style*="1 / 1"] > img { object-fit: contain; background: var(--c2); }
 .grid-cardnews .thumb { aspect-ratio: var(--ratio, 4 / 5); }
 .grid-detail .thumb { aspect-ratio: 3 / 5; }
-.grid-poster .thumb { aspect-ratio: 1 / 1.414; }
+.grid-poster .thumb { aspect-ratio: var(--ratio, 4 / 5); }
 .thumb > img, .thumb > video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .grid-detail .thumb > img { object-position: top; }
 .item:hover .thumb > img, .item:hover .thumb > video { transform: scale(1.03); }
@@ -256,12 +256,12 @@ button { font: inherit; color: inherit; }
 .slider-track { display: flex; transition: transform .5s var(--ease); }
 .slide { position: relative; flex: 0 0 100%; margin: 0; }
 .ratio-cardnews .slide, .sheet.ratio-cardnews .sheet-item { aspect-ratio: var(--ratio, 4 / 5); }
-.ratio-poster .slide, .sheet.ratio-poster .sheet-item { aspect-ratio: 1 / 1.414; }
+.ratio-poster .slide, .sheet.ratio-poster .sheet-item { aspect-ratio: var(--ratio, 4 / 5); }
 .slide img { width: 100%; height: 100%; object-fit: contain; background: var(--c2); cursor: zoom-in; }
 .slider.ratio-cardnews { max-width: min(100%, calc(70vh * .8)); }
 .slider.ratio-cardnews[style*="1 / 1"] { max-width: min(100%, 70vh); }
 .pj-cardnews:has(.slider[style*="1 / 1"]) .pj-tools { max-width: 70vh; }
-.slider.ratio-poster { max-width: min(100%, calc(70vh / 1.414)); }
+.slider.ratio-poster { max-width: min(100%, calc(70vh * .8)); }
 .sl-btn {
   position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border: 0; cursor: pointer;
   background: var(--c1); color: var(--c5); font-size: 26px; line-height: 1; display: grid; place-items: center;
