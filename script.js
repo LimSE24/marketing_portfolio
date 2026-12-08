@@ -240,7 +240,7 @@
           <button type="button" role="tab" aria-selected="false" data-tab="video">▶ 영상 버전</button>
         </div>
         <div class="pj-pane" data-pane="cards">${media}</div>
-        <div class="pj-pane" data-pane="video" hidden><div class="pj-video">${playerFor(it.video, it.title, it.videoPoster)}</div></div>`;
+        <div class="pj-pane" data-pane="video" hidden><div class="pj-video"${it.videoRatio ? ` style="--ratio:${esc(it.videoRatio)}"` : ""}>${playerFor(it.video, it.title, it.videoPoster)}</div></div>`;
     }
 
     project.innerHTML = `

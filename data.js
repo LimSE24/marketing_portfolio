@@ -9,7 +9,7 @@
       type(구분) / goal(기획 의도) / request(업체 요청) / target(타깃) / role(맡은 역할) / point(디자인 포인트)
       tools(사용 툴) / period(작업 기간) / result(성과 — 실제 수치가 있을 때만)
       outcome(진행 결과 — 성과 수치 대신 집행 여부·진행 상황을 적을 때)
-  - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로
+  - video: 카드뉴스를 영상으로도 올렸다면 그 링크(유튜브 쇼츠·인스타 릴스) 또는 mp4 경로 (videoRatio: 영상 비율, 정사각형은 "1 / 1")
   - stats: 성과 수치를 [["이름", "값"], ...] 로 적으면 숫자 카드로 보입니다. statsNote(한 줄 분석), statsDate(집계일)도 함께
   - best: 목록 썸네일에 강조 라벨을 붙입니다. 예) best: "최고 성과"
   - ratio: 카드 비율. 정사각형은 "1 / 1", 세로형은 "4 / 5"(기본값)
@@ -90,6 +90,24 @@ window.PORTFOLIO = {
       result: "",
       outcome: "회사 인스타그램 계정에 게시. 이후 도달을 넓히기 위해 카드뉴스를 영상(쇼츠)으로 전환해 제작하는 방향으로 확장",
       video: "", // 영상(쇼츠·릴스) 버전 링크 또는 mp4 경로. 넣으면 "▶ 영상 버전" 탭이 생깁니다
+    },
+    {
+      title: "카드뉴스 2",
+      client: "리턴엑스",
+      desc: "엑스크루 연말 시즌 크루원 모집 · 10장",
+      ratio: "1 / 1",
+      slides: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `assets/cardnews/xcrew-yearend/${String(n).padStart(2, "0")}.jpg`),
+      type: "실무 (회사 업무)",
+      goal: "외식 약속이 많은 연말 시즌에 맞춰, 늘어나는 외식비를 엑스크루 활동 보상으로 아낄 수 있다는 메시지로 공감 → 해결 → 활동 소개 → 참여 방법 → 자주 묻는 질문 순서로 구성해 크루원 참여를 유도",
+      target: "연말 외식 약속이 많은 사람, 맛집·카페를 즐기고 음식 사진·영상 촬영을 좋아하는 사람, 일상 속 부업에 관심 있는 사람",
+      point: "눈송이·목도리·눈사람 등 겨울 요소와 하늘색 톤으로 연말 시즌 분위기를 통일하고, 일러스트와 체크리스트·단계 카드로 정보를 쉽게 정리",
+      role: "",
+      tools: "",
+      period: "",
+      result: "",
+      video: "assets/cardnews/xcrew-yearend/video.mp4", // 영상 버전 (40초, 정사각형)
+      videoPoster: "assets/cardnews/xcrew-yearend/video.jpg",
+      videoRatio: "1 / 1",
     },
   ],
 
