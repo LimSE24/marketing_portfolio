@@ -18,7 +18,7 @@ window.PORTFOLIO = {
   profile: {
     name: "임상은",
     role: "Content Marketer",
-    intro: "짧은 영상부터 상세페이지까지,\n브랜드가 말하고 싶은 것을 보이게 만듭니다.",
+    intro: "기획부터 업로드까지, 숏폼·카드뉴스·광고로\n브랜드가 말하고 싶은 것을 보이게 만듭니다.",
     email: "limsangeun24@gmail.com",
     phone: "010-9171-8781",
     links: [

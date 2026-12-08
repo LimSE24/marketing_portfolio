@@ -27,7 +27,8 @@
   const p = data.profile;
   $("#name").textContent = p.name;
   $("#role").textContent = p.role;
-  $("#intro").textContent = p.intro;
+  // 단어 중간(예: "숏폼·" 뒤)에서 줄이 바뀌지 않도록 띄어쓰기 단위로 묶음
+  $("#intro").innerHTML = p.intro.split("\n").map((l) => l.split(" ").map((w) => `<span class="w">${esc(w)}</span>`).join(" ")).join("<br>");
   $("#year-top").textContent = "’" + String(new Date().getFullYear()).slice(2);
   $("#home-role").textContent = p.role;
   $("#foot-name").textContent = p.name;
