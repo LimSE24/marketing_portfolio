@@ -29,6 +29,13 @@ window.PORTFOLIO = {
 
   // 쇼츠 분류: 여기 적은 순서대로 쇼츠 페이지에 버튼이 생깁니다
   shortsGroups: ["숏드라마", "메타 광고", "릴스", "제휴업체", "브이로그"],
+  // 쇼츠 페이지 위 시리즈 요약 (group 을 누르면 그 분류만 보임)
+  shortsSummary: {
+    title: "숏드라마 시리즈 성과",
+    group: "숏드라마",
+    items: [["편수", "10편"], ["총 조회수", "약 1.5만"], ["총 시청 시간", "약 62시간"], ["좋아요", "183"], ["구독자", "+39명"]],
+    date: "2026.12.10 기준 (1~8편은 12.08 집계)",
+  },
 
   shorts: [
     { group: "숏드라마", title: "숏드라마 1", client: "리턴엑스", desc: "1편 · 남편이 수상하다", src: "assets/shorts/drama/ep1.mp4", poster: "assets/shorts/drama/ep1.jpg", youtube: "",
@@ -78,8 +85,8 @@ window.PORTFOLIO = {
       role: "기획 · 촬영 구도 연출 · 영상 속 이미지 대부분 제작 (편집은 동료 담당)", tools: "ChatGPT (이미지 생성)", period: "약 2시간", result: "" },
     { group: "제휴업체", title: "제휴업체 1", desc: "공유오피스 지점 소개 영상", src: "assets/shorts/partner/partner1.mp4", poster: "assets/shorts/partner/partner1.jpg", client: "카페24 창업센터", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "업체 인스타그램 계정에 꾸준히 정기 업로드 중" },
     { group: "제휴업체", title: "제휴업체 2", desc: "공유오피스 장점 소개 영상", ratio: "1 / 1", src: "assets/shorts/partner/partner2.mp4", poster: "assets/shorts/partner/partner2.jpg", client: "카페24 창업센터", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "업체 인스타그램 계정에 꾸준히 정기 업로드 중" },
-    { group: "브이로그", title: "브이로그 1", client: "개인 채널", desc: "회사돈으로 점심 VLOG", personal: true, src: "assets/shorts/vlog/vlog1.mp4", poster: "assets/shorts/vlog/vlog1.jpg", youtube: "",
-      type: "개인 프로젝트", goal: "", target: "", role: "", tools: "Claude", period: "", result: "" },
+    { group: "브이로그", title: "브이로그 1", client: "개인 작업", desc: "회사돈으로 점심 VLOG", personal: true, src: "assets/shorts/vlog/vlog1.mp4", poster: "assets/shorts/vlog/vlog1.jpg", youtube: "",
+      type: "개인 프로젝트", goal: "", target: "", role: "기획 · 대본 · 촬영 (편집은 Claude 활용)", tools: "Claude (편집)", period: "", result: "" },
   ],
 
   cardnews: [

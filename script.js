@@ -132,6 +132,12 @@
     bar.className = "listbar";
     grid.before(bar);
     if (key === "shorts") bar.append($("#shorts-filters"));
+    const sum = key === "shorts" && data.shortsSummary;
+    if (sum && sum.items && sum.items.length) bar.insertAdjacentHTML("beforebegin", `
+      <section class="series" aria-label="${esc(sum.title)}">
+        <div class="series-head"><span>${esc(sum.title)}</span>${sum.date ? `<em>${esc(sum.date)}</em>` : ""}</div>
+        <div class="series-grid">${sum.items.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>
+      </section>`);
     bar.insertAdjacentHTML("beforeend", `<label class="sort"><span class="sort-label">정렬</span>
       <select aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option></select>
       <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>`);
