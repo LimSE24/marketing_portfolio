@@ -142,7 +142,7 @@ window.PORTFOLIO = {
       point: "베이지·하늘색 톤과 동네 거리 일러스트로 친근한 분위기를 만들고, 고민 → 해결 → 방법 → FAQ 흐름을 단계 카드와 번호 목록으로 정리",
       role: "기획 · 카피 · 디자인 · 제작 전 과정",
       tools: "미리캔버스",
-      period: "",
+      period: "약 4시간 (기획부터 영상 버전 제작까지)",
       result: "",
       video: "assets/cardnews/returnx-owner/video.mp4", // 영상 버전 (33초, 정사각형)
       videoPoster: "assets/cardnews/returnx-owner/video.jpg",

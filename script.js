@@ -134,7 +134,7 @@
     if (key === "shorts") bar.append($("#shorts-filters"));
     const sum = key === "shorts" && data.shortsSummary;
     if (sum && sum.items && sum.items.length) bar.insertAdjacentHTML("beforebegin", `
-      <section class="series" aria-label="${esc(sum.title)}">
+      <section class="series"${sum.group ? ` data-group="${esc(sum.group)}"` : ""} aria-label="${esc(sum.title)}">
         <div class="series-head"><span>${esc(sum.title)}</span>${sum.date ? `<em>${esc(sum.date)}</em>` : ""}</div>
         <div class="series-grid">${sum.items.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>
       </section>`);
@@ -162,6 +162,7 @@
       shortsFilter = g;
       $$("button", filterBox).forEach((b) => { const on = b.dataset.filter === g; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
       $$(".grid-shorts .item").forEach((it) => { it.hidden = !!g && it.dataset.group !== g; });
+      $$(".series[data-group]").forEach((sec) => { sec.hidden = sec.dataset.group !== g; });
       sessionStorage.setItem("shortsFilter", g);
     };
     $$("button", filterBox).forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
