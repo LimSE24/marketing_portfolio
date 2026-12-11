@@ -91,6 +91,8 @@ window.PORTFOLIO = {
     { group: "제휴업체", title: "제휴업체 2", seq: 14, desc: "공유오피스 장점 소개 영상", ratio: "1 / 1", src: "assets/shorts/partner/partner2.mp4", poster: "assets/shorts/partner/partner2.jpg", client: "카페24 창업센터", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "업체 인스타그램 계정에 꾸준히 정기 업로드 중" },
     { group: "브이로그", title: "브이로그 1", seq: 15, client: "개인 채널 (인스타그램)", desc: "회사돈으로 점심 VLOG", personal: true, src: "assets/shorts/vlog/vlog1.mp4", poster: "assets/shorts/vlog/vlog1.jpg", youtube: "",
       type: "개인 프로젝트 (회사 제안 아이디어를 자발적으로 진행)", goal: "회사에서 제안받은 아이디어를 개인 인스타그램 채널에서 직접 운영하는 브이로그로 풀어내, 회사 마케팅 콘텐츠의 홍보 소재이자 제작 예시로도 다방면으로 활용할 수 있도록 기획", target: "", role: "기획 · 대본 · 촬영 (편집은 Claude 활용)", tools: "Claude (편집)", period: "약 1시간", result: "", outcome: "개인 인스타그램 채널에 업로드. 시청 유지 그래프에서 초반 몇 초 안에 이탈이 몰려, 다음 영상에서 첫 장면 후킹을 보완할 지점을 확인" },
+    { group: "브이로그", title: "브이로그 2", seq: 17, client: "개인 채널 (인스타그램)", desc: "점심 기록 VLOG · 불고기 버거 & 스노윙치즈 감자튀김", personal: true, src: "assets/shorts/vlog/vlog2.mp4", poster: "assets/shorts/vlog/vlog2.jpg", youtube: "",
+      type: "개인 프로젝트 (회사 제안 아이디어를 자발적으로 진행)", goal: "회사에서 제안받은 아이디어를 개인 인스타그램 채널에서 직접 운영하는 브이로그로 풀어내, 회사 마케팅 콘텐츠의 홍보 소재이자 제작 예시로도 다방면으로 활용할 수 있도록 기획", target: "", role: "기획 · 대본 · 촬영 · 편집 (ChatGPT로 직접 만든 편집 툴 활용)", tools: "ChatGPT로 직접 만든 영상 편집 툴", period: "약 1시간", result: "", outcome: "개인 인스타그램 채널에 업로드" },
   ],
 
   cardnews: [
