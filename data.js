@@ -130,6 +130,24 @@ window.PORTFOLIO = {
       videoPoster: "assets/cardnews/xcrew-yearend/video.jpg",
       videoRatio: "1 / 1",
     },
+    {
+      title: "카드뉴스 3",
+      client: "리턴엑스",
+      desc: "사장님 대상 리턴엑스 서비스 소개 · 8장",
+      ratio: "1 / 1",
+      slides: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/cardnews/returnx-owner/${String(n).padStart(2, "0")}.jpg`),
+      type: "실무 (회사 업무)",
+      goal: "가게 홍보가 고민인 사장님에게 리턴엑스를 소개하고, 홍보 방법 · 예산 설정 · 캠페인 진행 방법 · 자주 묻는 질문 순서로 구성해 '우리 가게 서포터즈'로 홍보를 시작하도록 유도",
+      target: "홍보 비용과 시간이 부담스러운 동네 매장 사장님",
+      point: "베이지·하늘색 톤과 동네 거리 일러스트로 친근한 분위기를 만들고, 고민 → 해결 → 방법 → FAQ 흐름을 단계 카드와 번호 목록으로 정리",
+      role: "기획 · 카피 · 디자인 · 제작 전 과정",
+      tools: "미리캔버스",
+      period: "",
+      result: "",
+      video: "assets/cardnews/returnx-owner/video.mp4", // 영상 버전 (33초, 정사각형)
+      videoPoster: "assets/cardnews/returnx-owner/video.jpg",
+      videoRatio: "1 / 1",
+    },
   ],
 
   detail: [
