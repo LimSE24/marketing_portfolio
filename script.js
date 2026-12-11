@@ -99,7 +99,11 @@
   function renderList(key) {
     const list = data[key] || [];
     const order = list.map((it, i) => i)
-      .sort((a, b) => (gOrder(list[a].group) - gOrder(list[b].group)) || (sortDir === "new" ? b - a : a - b));
+      .sort((a, b) => {
+        // 쇼츠 "전체": 분류 상관없이 보낸 순서(seq)대로. 분류를 고르면 그 분류 안에서 정렬
+        if (key === "shorts" && !shortsFilter) { const d = (list[a].seq || a) - (list[b].seq || b); return sortDir === "new" ? -d : d; }
+        return (gOrder(list[a].group) - gOrder(list[b].group)) || (sortDir === "new" ? b - a : a - b);
+      });
     const grid = $(`[data-list="${key}"]`);
     grid.innerHTML = order
       .map((i) => [list[i], i])
@@ -160,6 +164,7 @@
     filterBox.innerHTML = btn("", "전체", data.shorts.length) + groups.map((g) => btn(g, g, data.shorts.filter((s) => s.group === g).length)).join("");
     const apply = (g) => {
       shortsFilter = g;
+      renderList("shorts");
       $$("button", filterBox).forEach((b) => { const on = b.dataset.filter === g; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
       $$(".grid-shorts .item").forEach((it) => { it.hidden = !!g && it.dataset.group !== g; });
       $$(".series[data-group]").forEach((sec) => { sec.hidden = sec.dataset.group !== g; });
