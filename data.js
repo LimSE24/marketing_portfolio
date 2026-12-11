@@ -92,7 +92,7 @@ window.PORTFOLIO = {
     { group: "브이로그", title: "브이로그 1", seq: 15, client: "개인 채널 (인스타그램)", desc: "회사돈으로 점심 VLOG", personal: true, src: "assets/shorts/vlog/vlog1.mp4", poster: "assets/shorts/vlog/vlog1.jpg", youtube: "",
       type: "개인 프로젝트 (회사 제안 아이디어를 자발적으로 진행)", goal: "회사에서 제안받은 아이디어를 개인 인스타그램 채널에서 직접 운영하는 브이로그로 풀어내, 회사 마케팅 콘텐츠의 홍보 소재이자 제작 예시로도 다방면으로 활용할 수 있도록 기획", target: "", role: "기획 · 대본 · 촬영 (편집은 Claude 활용)", tools: "Claude (편집)", period: "약 1시간", result: "", outcome: "개인 인스타그램 채널에 업로드. 시청 유지 그래프에서 초반 몇 초 안에 이탈이 몰려, 다음 영상에서 첫 장면 후킹을 보완할 지점을 확인" },
     { group: "브이로그", title: "브이로그 2", seq: 17, client: "개인 채널 (인스타그램)", desc: "점심 기록 VLOG · 불고기 버거 & 스노윙치즈 감자튀김", personal: true, src: "assets/shorts/vlog/vlog2.mp4", poster: "assets/shorts/vlog/vlog2.jpg", youtube: "",
-      type: "개인 프로젝트 (회사 제안 아이디어를 자발적으로 진행)", goal: "회사에서 제안받은 아이디어를 개인 인스타그램 채널에서 직접 운영하는 브이로그로 풀어내, 회사 마케팅 콘텐츠의 홍보 소재이자 제작 예시로도 다방면으로 활용할 수 있도록 기획", target: "", role: "기획 · 대본 · 촬영 · 편집 (ChatGPT로 직접 만든 편집 툴 활용)", tools: "ChatGPT로 직접 만든 영상 편집 툴", period: "약 1시간", result: "", outcome: "개인 인스타그램 채널에 업로드" },
+      type: "개인 프로젝트 (회사 제안 아이디어를 자발적으로 진행)", goal: "회사에서 제안받은 아이디어를 개인 인스타그램 채널에서 직접 운영하는 브이로그로 풀어내, 회사 마케팅 콘텐츠의 홍보 소재이자 제작 예시로도 다방면으로 활용할 수 있도록 기획", target: "", role: "기획 · 대본 · 촬영 · 편집 (ChatGPT로 직접 만든 편집 툴 활용)", tools: "자체 제작 영상 편집 툴 (ChatGPT로 직접 개발 · 컷 편집, 자막 템플릿 교체, 폰트 변경, 화면 전환, 오디오 삽입 기능)", period: "약 1시간", result: "", outcome: "개인 인스타그램 채널에 업로드" },
   ],
 
   cardnews: [
