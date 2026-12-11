@@ -96,7 +96,7 @@ window.PORTFOLIO = {
     { group: "트렌드 광고", title: "트렌드 광고 1", seq: 18, client: "Ice Bloom (가상 브랜드)", desc: "성에 낀 창문을 닦아 제품을 보여주는 향수 광고", personal: true, src: "assets/shorts/trend/trend1.mp4", poster: "assets/shorts/trend/trend1.jpg", youtube: "",
       type: "개인 프로젝트 (해외 트렌드 포맷 벤치마킹)", goal: "해외에서 유행하는 제품 리빌(reveal) 형식의 광고 포맷을 직접 따라 만들어 보며, 짧은 시간 안에 제품을 인상적으로 보여주는 연출 방식을 익히기 위한 연습", target: "",
       point: "장갑 낀 손이 성에 낀 창문을 닦아내면 겨울 장식 속 향수가 드러나는 구성. 마지막에 눈이 내리며 '윈터 에디션' 분위기로 마무리 (10초)",
-      role: "기획부터 제작까지 1인 진행 (해외 트렌드 포맷을 참고해 재현)", tools: "", period: "약 40분", result: "" },
+      role: "기획부터 제작까지 1인 진행 (해외 트렌드 포맷을 참고해 재현)", tools: "Kling (AI 영상)", period: "약 40분", result: "" },
   ],
 
   cardnews: [
