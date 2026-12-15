@@ -63,7 +63,7 @@ window.PORTFOLIO = {
     { group: "숏드라마", title: "숏드라마 6", seq: 6, client: "리턴엑스", desc: "6편 · 수상한 커피", src: "assets/shorts/drama/ep6.mp4", poster: "assets/shorts/drama/ep6.jpg", youtube: "",
       stats: [["조회수", "약 1,000"], ["시청 시간", "3.4시간"], ["계속 시청", "55.7%"], ["좋아요", "8"], ["구독자", "+1명"], ["신규 시청자", "76%"]],
       statsNote: "계속 시청 비율 55.7%로 시청 유지는 안정적으로 기록",
-      statsDate: "2026.12.08 기준", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담 · 유튜브 채널 세팅 및 운영", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+      statsDate: "2026.12.08 기준", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담 · 유튜브 채널 세팅 및 운영", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "", outcome: "상표권 이슈로 현재 유튜브 채널에서 비공개 처리 (성과는 비공개 전 집계 기준)" },
     { group: "숏드라마", title: "숏드라마 7", seq: 7, client: "리턴엑스", desc: "7편 · 수상한 제안", src: "assets/shorts/drama/ep7.mp4", poster: "assets/shorts/drama/ep7.jpg", youtube: "",
       stats: [["조회수", "약 2,000"], ["시청 시간", "7.0시간"], ["계속 시청", "60.0%"], ["좋아요", "20"], ["구독자", "+3명"], ["신규 시청자", "98%"]],
       statsNote: "게시 후 48시간 조회수의 약 96%(159회 중 152회)가 Shorts 피드에서 유입 — 추천 피드를 타고 신규 시청자(98%)에게 확산",
@@ -78,7 +78,7 @@ window.PORTFOLIO = {
       best: "최고 시청 유지",
       stats: [["조회수", "약 2,500"], ["시청 시간", "10.7시간"], ["계속 시청", "69.4%"], ["좋아요", "24"], ["구독자", "+8명"]],
       statsNote: "게시 약 하루 만에 조회수 약 2,500회, 계속 시청 비율 69.4%로 시리즈 최고 — 조회의 약 96%가 Shorts 피드에서 유입",
-      statsDate: "2026.12.10 기준", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담 · 유튜브 채널 세팅 및 운영", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "" },
+      statsDate: "2026.12.10 기준", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담 · 유튜브 채널 세팅 및 운영", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "", outcome: "상표권 이슈로 현재 유튜브 채널에서 비공개 처리 (성과는 비공개 전 집계 기준)" },
     { group: "메타 광고", title: "메타 광고 1", seq: 12, client: "리턴엑스", desc: "엑스크루 메타 광고 시안", src: "assets/shorts/meta/meta1.mp4", poster: "assets/shorts/meta/meta1.jpg", youtube: "", type: "실무 (회사 업무) · 메타 광고 시안", goal: "리턴엑스의 서비스 '엑스크루'를 메타(인스타그램) 광고로 홍보", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut (편집)", period: "약 2시간", result: "", outcome: "메타 광고용으로 제작했지만, 다른 소재를 우선 집행하기로 하면서 집행하지 않은 시안" },
     { group: "릴스", title: "릴스 1", seq: 11, client: "리턴엑스", desc: "엑스크루 홍보 릴스", src: "assets/shorts/reels/reel1.mp4", poster: "assets/shorts/reels/reel1.jpg", youtube: "", type: "실무 (회사 업무)", goal: "리턴엑스의 서비스 '엑스크루'를 인스타그램 릴스로 홍보", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "VLLO (편집)", period: "약 3시간", result: "", outcome: "회사 인스타그램 계정에 게시" },
     { group: "릴스", title: "릴스 2", seq: 16, client: "리턴엑스", desc: "직장인 공감 밈 릴스 · 회사가 원한 AI 인재", src: "assets/shorts/reels/reel2.mp4", poster: "assets/shorts/reels/reel2.jpg", youtube: "",
@@ -118,7 +118,7 @@ window.PORTFOLIO = {
       tools: "피그마, 망고보드 (템플릿 활용)",
       period: "약 4시간 (기획부터 완성까지)",
       result: "",
-      outcome: "회사 인스타그램 계정에 게시. 이후 도달을 넓히기 위해 카드뉴스를 영상(쇼츠)으로 전환해 제작하는 방향으로 확장",
+      outcome: "회사 인스타그램 계정에 게시. 이후 도달을 넓히기 위해 카드뉴스를 영상(쇼츠)으로 전환해 제작하는 방향으로 확장. 현재는 상표권 이슈로 비공개 처리",
       video: "", // 영상(쇼츠·릴스) 버전 링크 또는 mp4 경로. 넣으면 "▶ 영상 버전" 탭이 생깁니다
     },
     {
