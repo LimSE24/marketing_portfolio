@@ -10,7 +10,7 @@
     ["shorts", "쇼츠", "Shorts"],
     ["cardnews", "카드뉴스", "Card News"],
     ["detail", "상세페이지", "Detail Page"],
-    ["poster", "광고 소재", "Ad Creative"],
+    ["poster", "광고 · 홍보물", "Ad & Print"],
   ];
   const CATS = ALL_CATS.filter(([k]) => (data[k] || []).length).map(([k, ko, en], i) => [k, pad(i + 1), ko, en]);
   ALL_CATS.forEach(([k]) => {
@@ -86,7 +86,7 @@
     },
     poster(it, i) {
       const im = imagesOf("poster", it);
-      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`광고 소재 ${i + 1}`);
+      return im.length ? `<img src="${esc(im[0])}" alt="" loading="lazy">${im.length > 1 ? `<span class="badge">${im.length}장</span>` : ""}` : placeholder(`광고 · 홍보물 ${i + 1}`);
     },
   };
 
@@ -225,7 +225,7 @@
         ? imgs.map((s) => `<img src="${esc(s)}" alt="${esc(it.title)}">`).join("")
         : `<div class="pj-long-ph">${placeholder("상세페이지 이미지", "긴 세로 이미지 · 이 안에서 스크롤")}</div>`}</div>`;
     } else {
-      // 카드뉴스, 광고 소재: 슬라이더 (이미지가 없으면 예시 칸 5장)
+      // 카드뉴스, 광고 · 홍보물: 슬라이더 (이미지가 없으면 예시 칸 5장)
       const demo = !imgs.length;
       const n = demo ? (key === "cardnews" ? 5 : 1) : imgs.length;
       const slide = (j) => demo
@@ -346,7 +346,7 @@
   const app = $("#app");
   const pages = $$(".page");
   const navLinks = $$(".sb-nav a");
-  const TITLES = { home: "소개", shorts: "쇼츠", cardnews: "카드뉴스", detail: "상세페이지", poster: "광고 소재" };
+  const TITLES = { home: "소개", shorts: "쇼츠", cardnews: "카드뉴스", detail: "상세페이지", poster: "광고 · 홍보물" };
 
   function route() {
     const [id, num] = (location.hash || "#home").slice(1).split("/");
