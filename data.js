@@ -92,7 +92,7 @@ window.PORTFOLIO = {
       statsNote: "게시 후 약 18시간 만에 조회수 약 2,300회 · 조회의 84%가 Shorts 피드에서 유입",
       statsDate: "2026.12.17 기준 (유튜브 쇼츠)",
       type: "실무 (회사 업무) · 협업", goal: "박람회 현장에서 대표님이 이벤트에 참여하는 모습을 가볍고 재미있게 담아, 리턴엑스를 친근한 회사로 알리는 현장 릴스", target: "",
-      role: "기획 (현장 촬영 아이디어 제안) · 촬영 (편집은 동료 담당)", tools: "", period: "", result: "" },
+      role: "기획 (현장 촬영 아이디어 제안) · 촬영 (편집은 동료 담당)", tools: "", period: "촬영 10분 이내 (편집은 동료가 약 1시간)", result: "", outcome: "유튜브 쇼츠와 인스타 릴스에 함께 게시" },
     { group: "제휴업체", title: "제휴업체 1", seq: 13, desc: "공유오피스 지점 소개 영상", src: "assets/shorts/partner/partner1.mp4", poster: "assets/shorts/partner/partner1.jpg", client: "카페24 창업센터", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "업체 인스타그램 계정에 꾸준히 정기 업로드 중" },
     { group: "제휴업체", title: "제휴업체 2", seq: 14, desc: "공유오피스 장점 소개 영상", ratio: "1 / 1", src: "assets/shorts/partner/partner2.mp4", poster: "assets/shorts/partner/partner2.jpg", client: "카페24 창업센터", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut, 망고보드", result: "업체 인스타그램 계정에 꾸준히 정기 업로드 중" },
     { group: "제휴업체", title: "제휴업체 3", seq: 20, desc: "Work Space 콘셉트 · 3개 지점 공간 소개 영상", ratio: "720 / 920", src: "assets/shorts/partner/partner3.mp4", poster: "assets/shorts/partner/partner3.jpg", client: "카페24 창업센터", goal: "부산 공유오피스 3개 지점을 소개하고, 업체 인스타그램 계정에 홍보 콘텐츠를 꾸준히 쌓기 위한 영상", request: "공간 사진을 최대한 많이 활용 · 3개 지점 모두 홍보", type: "실무 (제휴업체 의뢰)", role: "기획부터 제작·편집까지 1인 전담", tools: "미리캔버스", result: "업체 인스타그램 계정에 꾸준히 정기 업로드 중" },
