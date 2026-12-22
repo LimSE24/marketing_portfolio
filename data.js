@@ -80,6 +80,10 @@ window.PORTFOLIO = {
       statsNote: "게시 약 하루 만에 조회수 약 2,500회, 계속 시청 비율 69.4%로 시리즈 최고 — 조회의 약 96%가 Shorts 피드에서 유입",
       statsDate: "2026.12.10 기준", goal: "리턴엑스의 새로운 서비스 '엑스크루'의 기능과 참여 방식을 일상 속 에피소드로 풀어, 처음 보는 사람도 쉽고 재미있게 이해하도록 기획한 숏드라마 시리즈 (총 10편)", target: "", role: "기획부터 제작·편집까지 1인 전담 · 유튜브 채널 세팅 및 운영", tools: "Claude, Higgsfield (AI 영상), CapCut (편집)", period: "", result: "", outcome: "상표권 이슈로 현재 유튜브 채널에서 비공개 처리 (성과는 비공개 전 집계 기준)" },
     { group: "메타 광고", title: "메타 광고 1", seq: 12, client: "리턴엑스", desc: "엑스크루 메타 광고 시안", src: "assets/shorts/meta/meta1.mp4", poster: "assets/shorts/meta/meta1.jpg", youtube: "", type: "실무 (회사 업무) · 메타 광고 시안", goal: "리턴엑스의 서비스 '엑스크루'를 메타(인스타그램) 광고로 홍보", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "CapCut (편집)", period: "약 2시간", result: "", outcome: "메타 광고용으로 제작했지만, 다른 소재를 우선 집행하기로 하면서 집행하지 않은 시안" },
+    { group: "메타 광고", title: "메타 광고 2", seq: 22, client: "리턴엑스", desc: "모션그래픽 메타 광고 · 팔로워 0명이어도 크루 활동", src: "assets/shorts/meta/meta2.mp4", poster: "assets/shorts/meta/meta2.jpg", youtube: "",
+      type: "실무 (회사 업무) · 메타 광고", goal: "팔로워가 없어도 동네 맛집 콘텐츠로 시작할 수 있다는 메시지로, 리턴엑스 크루 활동(캠페인 선택 → 콘텐츠 제작 → 보상)을 쉽게 보여주고 리턴엑스 방문으로 이어지게 함", target: "SNS 팔로워가 적어도 맛집 탐방을 좋아하는 2030",
+      point: "3D 캐릭터와 큰 숫자 '0'으로 첫 장면 후킹을 만들고, 짧은 문장 단위 모션 텍스트로 활동 흐름을 18초 안에 전달",
+      role: "기획부터 제작·편집까지 1인 전담", tools: "", period: "", result: "" },
     { group: "릴스", title: "릴스 1", seq: 11, client: "리턴엑스", desc: "엑스크루 홍보 릴스", src: "assets/shorts/reels/reel1.mp4", poster: "assets/shorts/reels/reel1.jpg", youtube: "", type: "실무 (회사 업무)", goal: "리턴엑스의 서비스 '엑스크루'를 인스타그램 릴스로 홍보", target: "", role: "기획부터 제작·편집까지 1인 전담", tools: "VLLO (편집)", period: "약 3시간", result: "", outcome: "회사 인스타그램 계정에 게시. 현재는 상표권 이슈로 비공개 처리" },
     { group: "릴스", title: "릴스 2", seq: 16, client: "리턴엑스", desc: "직장인 공감 밈 릴스 · 회사가 원한 AI 인재", src: "assets/shorts/reels/reel2.mp4", poster: "assets/shorts/reels/reel2.jpg", youtube: "",
       stats: [["총 조회수 (유튜브+인스타)", "약 3,500"], ["유튜브 조회수", "약 2,400"], ["인스타 조회수", "1,100"], ["좋아요 (합산)", "12"], ["유튜브 시청 시간", "5.9시간"], ["유튜브 계속 시청", "49.0%"]],
@@ -164,6 +168,21 @@ window.PORTFOLIO = {
       video: "assets/cardnews/returnx-owner/video.mp4", // 영상 버전 (33초, 정사각형)
       videoPoster: "assets/cardnews/returnx-owner/video.jpg",
       videoRatio: "1 / 1",
+    },
+    {
+      title: "카드뉴스 4", client: "리턴엑스", desc: "with crew · 맛집 다니면서 부업하기 · 7장", ratio: "4 / 5",
+      slides: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/cardnews/withcrew-sidejob/0${n}.jpg`),
+      type: "실무 (회사 업무)",
+      goal: "맛집 탐방을 즐기는 사람에게 리턴엑스 크루 활동을 '일상 속 부업'으로 소개하고, 활동 종류 · 실제 캠페인 보상 · 추천 대상 · 시작 방법 · 참여 전 체크 순서로 구성해 참여를 유도",
+      target: "맛집과 카페 탐방, 사진·영상 기록을 즐기는 2030",
+      point: "실사 톤 사진 위에 형광 라임 라벨과 체크리스트를 얹어 정보를 빠르게 훑을 수 있게 하고, 실제 캠페인 화면(+58,000원)으로 보상을 구체적으로 보여줌",
+      role: "기획 · 카피 · 디자인 · 제작 전 과정",
+      tools: "미리캔버스",
+      period: "",
+      result: "",
+      video: "assets/cardnews/withcrew-sidejob/video.mp4", // 영상 버전 (21초, 4:5)
+      videoPoster: "assets/cardnews/withcrew-sidejob/video.jpg",
+      videoRatio: "4 / 5",
     },
   ],
 
